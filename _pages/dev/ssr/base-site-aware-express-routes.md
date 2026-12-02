@@ -72,7 +72,7 @@ In this example, a request to `/electronics-spa/llms.txt` invokes `llmsHandler` 
 
 ## Choosing the Resolution Mode
 
-The base-site resolver works in one of two modes. The mode is selected by the `pathBaseSiteIds` option and applies to all routes that are created by the same `createBaseSiteAwareRoute` function.
+The base-site resolver works in one of two modes, selected by the `pathBaseSiteIds` option.
 
 | | Local UID Resolution | OCC Resolution |
 |---|---|---|
@@ -106,7 +106,7 @@ Provide the backend base URL only, including the host name and the port if neede
 
 **Note:** The helper does not read `environment.occBaseUrl`, `CX_BASE_URL`, or the Angular dependency injection configuration. If you want to use such a value, pass it explicitly with `occBaseUrl: { value: ... }`.
 
-If no OCC address is available, for example, because the meta tag is missing or still contains a placeholder, resolution fails and the route responds with `503`.
+If no OCC address is available, for example, because the meta tag is missing or still contains a placeholder, the OCC backend counts as not configured.
 
 ### Resolver Options
 
@@ -116,7 +116,7 @@ You can also pass the following optional settings to `configureBaseSiteAwareRout
 |---|---|---|
 | `cacheTtlMs` | `60_000` | How long, in milliseconds, the OCC base-site data is cached in memory. |
 | `timeoutMs` | `3_000` | The timeout, in milliseconds, for the OCC base-sites request. |
-| `concurrencyLimit` | `10` | The maximum number of requests that can wait for the shared OCC request while the cache is empty. Additional requests fail fast with `503`. |
+| `concurrencyLimit` | `10` | The maximum number of requests that can wait for the shared OCC request while the cache is empty. Additional requests fail fast. |
 
 ## Prefixed Routes and Domain-Root Routes
 
@@ -129,7 +129,7 @@ By default, `withBaseSiteInPath` is `true`, and the helper adds exactly one base
 | Request Path | Behavior |
 |---|---|
 | `/electronics-spa/llms.txt` | Resolves and validates `electronics-spa`, then invokes the handler. |
-| `/unknown-site/llms.txt` | Responds with `404` without invoking the handler. |
+| `/unknown-site/llms.txt` | Matches the route shape, but no base site matches. See [Handler Context and Error Handling](#handler-context-and-error-handling). |
 | `/llms.txt` | Does not match the route. The request continues to the next Express middleware. |
 | `/electronics-spa/en/USD/llms.txt` | Does not match the route. The helper does not add language or currency segments. |
 
@@ -141,9 +141,9 @@ Some resources must be available at the root of a domain, regardless of how the 
 
 To register such an endpoint, set `withBaseSiteInPath` to `false`. The route is registered exactly as configured, without a base-site prefix, and the base site is resolved by matching the full request URL against the OCC URL patterns.
 
-A domain-root request does not always belong to a base site. When base sites are identified by path, `https://my-domain.com/robots.txt` does not match any base site. In this case, the handler is still invoked, with `baseSite` set to `null`, so that the domain can always serve its own content. Spartacus does not guess a default base site from the domain.
+A domain-root request does not always belong to a base site. When base sites are identified by path, `https://my-domain.com/robots.txt` does not match any base site, and Spartacus does not guess a default base site from the domain.
 
-For this reason, handlers of domain-root routes use the `BaseSiteHandlerContext<string | null>` type, and must handle the `null` case. The following example serves a `robots.txt` file with optional site-specific rules and a fallback for the domain:
+The following example serves a `robots.txt` file with site-specific rules, and a fallback route for domains that do not match any base site:
 
 ```typescript
 import {
@@ -157,13 +157,10 @@ const ROBOTS_TXT_BY_BASE_SITE: Record<string, string> = {
   'electronics-spa': 'User-agent: *\nDisallow: /electronics-spa/checkout\n',
 };
 
-export function robotsHandler({
-  res,
-  baseSite,
-}: BaseSiteHandlerContext<string | null>): void {
-  const content =
-    (baseSite && ROBOTS_TXT_BY_BASE_SITE[baseSite]) ?? DEFAULT_ROBOTS_TXT;
-  res.type('text/plain').send(content);
+export function robotsHandler({ res, baseSite }: BaseSiteHandlerContext): void {
+  res
+    .type('text/plain')
+    .send(ROBOTS_TXT_BY_BASE_SITE[baseSite] ?? DEFAULT_ROBOTS_TXT);
 }
 
 // Inside the server setup function:
@@ -178,27 +175,32 @@ server.use(
     handler: robotsHandler,
   })
 );
+
+// Fallback for domains that do not match any base site.
+server.get('/robots.txt', (_req, res) => {
+  res.type('text/plain').send(DEFAULT_ROBOTS_TXT);
+});
 ```
 
 With this configuration, the endpoint behaves as follows:
 
-| Request | Value of `baseSite` |
+| Request | Served by |
 |---|---|
-| `https://my-domain.com/robots.txt`, with path-based base sites | `null`, so the handler returns the default content |
-| `https://electronics.my-domain.com/robots.txt`, where the domain matches the URL patterns of `electronics-spa` | `electronics-spa` |
+| `https://my-domain.com/robots.txt`, with path-based base sites | The fallback route, with the default content |
+| `https://electronics.my-domain.com/robots.txt`, where the domain matches the URL patterns of `electronics-spa` | `robotsHandler`, with `baseSite` set to `electronics-spa` |
 
 If several base sites match the same URL, the first matching base site in the order returned by OCC is used. This is consistent with the base-site detection in the Angular storefront.
 
-**Note:** Domain-root routes require OCC resolution. If you register a route with `withBaseSiteInPath: false` while using local UID resolution, an error is thrown during server setup.
+**Note:** If you register a route with `withBaseSiteInPath: false` while using local UID resolution, an error is thrown during server setup.
 
-**Note:** For `robots.txt`, make sure the endpoint never responds with `404` for a domain that you want to protect. According to [RFC 9309](https://www.rfc-editor.org/rfc/rfc9309), crawlers treat a `4xx` response as "no restrictions", and a `5xx` response as "full disallow".
+**Note:** For `robots.txt`, make sure that every domain you want to protect gets a `robots.txt` response. According to [RFC 9309](https://www.rfc-editor.org/rfc/rfc9309), crawlers treat a `4xx` response as "no restrictions", and a `5xx` response as "full disallow".
 
 ## Handler Context and Error Handling
 
 The handler receives a context object with the following properties:
 
 - `req`, `res`, and `next` are the original Express objects.
-- `baseSite` is the resolved base-site UID. For prefixed routes, it is always a `string`. For domain-root routes, it is a `string` or `null`.
+- `baseSite` is the resolved base-site UID, as a `string`.
 
 The handler can be synchronous or asynchronous. The route accepts all HTTP methods, so if your endpoint needs a method policy, implement it in the handler. Calling `next()` passes the request on to the next Express middleware.
 
@@ -206,8 +208,7 @@ The route handles failures as follows:
 
 | Situation | Response |
 |---|---|
-| Unknown or mismatched base-site prefix on a prefixed route | `404`, without invoking the handler |
-| No matching base site on a domain-root route | The handler is invoked with `baseSite: null` |
+| No base site matches, or the resolved base site differs from the path prefix | No response is written and the handler is not invoked. The request continues to the next Express middleware with `next()`. |
 | The OCC backend is unavailable, times out, or is not configured | `503` with `Retry-After: 25`, without invoking the handler |
 | The concurrency limit is reached while the cache is empty | `503` with `Retry-After: 3`, without invoking the handler |
 | Any other resolver error, or an error thrown or rejected by the handler | Forwarded to Express with `next(error)` |
@@ -230,6 +231,7 @@ Express invokes middleware in registration order, so the position of the base-si
 
 - Register origin validation, authentication, and other protective middleware before the base-site-aware routes. Base-site resolution does not replace these protections.
 - Register the base-site-aware routes before static file handlers that could serve a file with the same path, and before the Angular rendering catch-all.
+- For prefixed routes, any first path segment matches the route shape, so a request for an unknown base site, such as `/unknown-site/llms.txt`, can reach the Angular rendering catch-all and receive the storefront 404 page. The same applies to domain-root requests that do not match any base site. If such requests need a specific response, register a fallback route or a `404` handler for that path after the base-site-aware route and before the catch-all.
 
 If an endpoint returns Angular HTML or the storefront 404 page, check the route shape and the middleware order. If it returns `503`, check the configured OCC address and the availability of the backend.
 
@@ -241,10 +243,12 @@ After you build and start the SSR server, you can check the endpoints with `curl
 # Prefixed route: expect 200 with site-specific content
 curl -i "http://localhost:4000/electronics-spa/llms.txt"
 
-# Prefixed route with an unknown base site: expect 404 from the route
+# Prefixed route with an unknown base site: expect the response of the next
+# middleware, for example, your fallback route or the Angular catch-all
 curl -i "http://localhost:4000/unknown-site/llms.txt"
 
-# Domain-root route: expect 200 with the default content
+# Domain-root route without a matching base site: expect 200 with the
+# default content from the fallback route
 curl -i "http://localhost:4000/robots.txt"
 ```
 
