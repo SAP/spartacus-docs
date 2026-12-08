@@ -202,7 +202,7 @@ The handler receives a context object with the following properties:
 - `req`, `res`, and `next` are the original Express objects.
 - `baseSite` is the resolved base-site UID, as a `string`.
 
-The handler can be synchronous or asynchronous. The route accepts all HTTP methods, so if your endpoint needs a method policy, implement it in the handler. Calling `next()` passes the request on to the next Express middleware.
+The handler can be synchronous or asynchronous. The route handles only `GET` and `HEAD` requests. Express routes `HEAD` requests to the `GET` handler. Requests with any other HTTP method are passed to the next Express middleware without resolving a base site or invoking the handler. Calling `next()` passes the request on to the next Express middleware.
 
 The route handles failures as follows:
 
