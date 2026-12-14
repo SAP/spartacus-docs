@@ -19,6 +19,37 @@ docs:
                   url: /pre-release-information/
                 - title: "Feature Compatibility"
                   url: /feature-release-versions/
+                - title: "Updating to Release 221121.24 ➢"
+                  url: /updating-to-version-221121-24/
+                  underchildren:
+                      - title: "Angular 22 Release Overview"
+                        url: /angular22-release-overview-221121-24/
+                      - title: "Technical Changes"
+                        url: /technical-changes-221121-24/
+                      - title: "Installation with Angular 22"
+                        url: /installing-spartacus-221121-24/
+                      - title: "Preparing the Application"
+                        url: /preparing-upgrade-221121-24/
+                      - title: "Customer Code Migration"
+                        url: /customer-code-migration-221121-24/
+                      - title: "Specialized Dependency Example"
+                        url: /specialized-di-221121-24/
+                      - title: "Signal Inputs, Outputs and Queries"
+                        url: /signal-apis-221121-24/
+                      - title: "Removed APIs"
+                        url: /removed-apis-221121-24/
+                      - title: "Public API Change Reference"
+                        url: /api-reference-221121-24/
+                      - title: "SSR and Hydration"
+                        url: /ssr-hydration-221121-24/
+                      - title: "Dependencies and Styles"
+                        url: /dependencies-styles-221121-24/
+                      - title: "AI Assistant Guidance"
+                        url: /ai-guidance-221121-24/
+                      - title: "Validating the Upgrade"
+                        url: /validating-upgrade-221121-24/
+                      - title: "Troubleshooting the Upgrade"
+                        url: /troubleshooting-upgrade-221121-24/
                 - title: "Updating to Version 5.0 ➢"
                   url: /updating-to-version-5/
                   underchildren:
