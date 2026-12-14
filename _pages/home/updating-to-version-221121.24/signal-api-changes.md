@@ -28,6 +28,43 @@ For an aliased input, pass its template binding name to `setInput()`. For applic
 
 If you extend a Spartacus component, an ordinary writable property cannot override a signal input of the same name. Adapt the subclass to the new declaration. Your own unrelated inputs can continue to use `@Input()`; Angular supports both input APIs in one component.
 
+### Reads That Still Compile
+
+Reading a signal input without calling it does not always cause a build error. A signal is a function, and a function is always truthy. These checks compile, but their result no longer depends on the value:
+
+~~~ts
+if (!this.navigation.isOpen) { ... }      // never runs
+const css = component.flyout ? 'a' : 'b'; // always 'a'
+~~~
+
+For example, a customer directive injected `NavigationUIComponent` and checked `!this.navigation.isOpen` in a document `keydown` listener. After the upgrade, the check was always `false`, so the directive handled every Escape key press and no dialog on the page closed. The build, unit tests and type-checks passed.
+
+The `14-migration-v221121_24-signal-member-access` migration updates such reads when it can tell the Spartacus class from the file:
+
+- `this.member` and `super.member` in a class that extends a Spartacus class,
+- `this.field.member`, where the field is typed with a Spartacus class or created with `inject()`, `viewChild()` or `contentChild()`,
+- variables and parameters typed with a Spartacus class, `TestBed.inject()` results, and `ComponentFixture<T>.componentInstance`.
+
+It changes reads to calls, and `x.member = value` to `x.member.set(value)` for `model()` members. It adds a `TODO:Spartacus` comment to assignments to read-only inputs and queries, and to subclasses whose own template reads a migrated member. It does not change signals passed to `toObservable()`.
+
+The `ng update` output shows the migration as `Updating access to members that became signals...`. To run it again, for example after merging more code, commit your work and run:
+
+~~~bash
+npm exec -- ng update @spartacus/schematics --migrate-only --name=14-migration-v221121_24-signal-member-access
+~~~
+
+Review the result with `git diff`.
+
+The migration cannot see the type in other cases. Review these yourself:
+
+- subclasses of your own classes that extend Spartacus classes,
+- `any`-typed or untyped references, for example `DebugElement.componentInstance` or `ComponentRef.instance`,
+- your own templates.
+
+The `signal-input-output-query` rows in the [public API change table]({{ site.baseurl }}/assets/downloads/221121.24/public-api-changes.csv) list the changed members. To find the remaining cases, run ESLint once with the type-aware `@typescript-eslint/no-unnecessary-condition` rule. It reports conditions on functions that are always truthy. Without ESLint, search your `.ts` and `.html` files for the member names that are not followed by `(`, `.set` or `.update`. Then test the interactions that depend on these values, such as menus, dialogs, Escape handling and focus.
+
+The `spartacus-major-upgrade` skill contains the same checklist for an AI assistant. See [AI Guidance]({{ site.baseurl }}{% link _pages/home/updating-to-version-221121.24/ai-guidance.md %}).
+
 ### Inputs Whose Value Is a Signal
 
 Some inputs already accepted a signal before this release. After migration, the input signal wraps that value. For example, `SubscriptionProductUsageChargeComponent.product` accepts a `Signal<Product | undefined | null>`. Read the input and then the product signal:
