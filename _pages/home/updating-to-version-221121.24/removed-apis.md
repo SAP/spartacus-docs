@@ -34,6 +34,10 @@ Keep your application's layout overrides registered alongside this provider.
 | `newUnitsTableConfig` | `@spartacus/organization/administration/components` | `unitsTableConfig` |
 | `newUserGroupTableConfig` | `@spartacus/organization/administration/components` | `userGroupTableConfig` |
 | `newUserTableConfig` | `@spartacus/organization/administration/components` | `userTableConfig` |
+| `FeatureConfigService` | `@spartacus/core` | Inject `FeatureToggles` and read the named toggle. |
+| `FeatureLevelDirective` (`*cxFeatureLevel`) | `@spartacus/core` | `*cxFeature` with a named feature toggle. |
+| `isFeatureLevel` | `@spartacus/core` | Named feature toggles. |
+| `USE_AUTHORIZATION_CODE_FLOW_BY_DEFAULT` | `@spartacus/core` | The `authorizationCodeFlowByDefault` feature toggle. |
 
 `lastValueFrom` is imported from `rxjs`. Spartacus already waits for stable configuration before initial navigation, so an additional provider registration for the removed factory can be deleted.
 
@@ -134,6 +138,12 @@ All exports from these entrypoints are removed:
 ## Feature Configuration
 
 Remove `enablePasswordExpiredErrorTranslation` from feature configuration and custom checks. Expired-password errors now use the `httpHandlers.badRequest.password_expired` translation key without that flag. Check custom translations or error handlers that relied on it.
+
+Feature levels are removed. The `13-migration-v221121_24-remove-feature-level` migration removes `features.level` from Spartacus config providers, including the `provideConfig(<FeaturesConfig>{ features: { level } })` block that `ng add` generated. Remove any `features.level` that is set in other ways and stop passing a level to `FeaturesConfigModule.forRoot()`. A string value in `features`, such as `consignmentTracking: '1.2'`, no longer enables a feature; use `true` or `false`.
+
+`*cxFeature` reads named toggles from `FeatureToggles`. If you still provide a toggle with `provideConfig({ features: { ... } })`, move it to `provideFeatureToggles()`; otherwise `*cxFeature` ignores it. Keys that are not feature toggles, such as `consignmentTracking`, are still read from `features`.
+
+Remove the `a11yFocusIndicatorContrast` and `a11yPrimaryColorContrast` toggles. Their styles had already been removed, so they had no effect. Remove them from `provideFeatureToggles()` and from custom checks; the build reports remaining keys.
 
 ## References Missed by the Migration
 

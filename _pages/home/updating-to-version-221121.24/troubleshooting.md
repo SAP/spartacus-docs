@@ -48,7 +48,7 @@ For a failed Angular migration, select `@angular/core` or the relevant Angular p
 | `NG0203` after constructing a class with `new` | The class uses `inject()` outside an injection context. Use Angular DI or `TestBed.runInInjectionContext()` with its dependency providers. |
 | `NG0201` for `Store` in a generated root test | Include the application providers in TestBed. See [Root Component Tests]({{ site.baseurl }}{% link _pages/home/updating-to-version-221121.24/validation.md %}#root-component-tests). |
 | `NG0200` after aliasing a framework config to a customer config | The customer config may inject the original token and now resolve to itself. See the [specialized configuration example]({{ site.baseurl }}{% link _pages/home/updating-to-version-221121.24/customer-code-migration.md %}#specialized-configuration-without-a-circular-provider). |
-| `TS2353` for `enablePasswordExpiredErrorTranslation` | Remove the retired feature key from configuration and custom checks. Object references may not receive a migration comment. |
+| `TS2353` for a retired feature toggle, such as `enablePasswordExpiredErrorTranslation` | Remove the retired key from feature configuration and custom checks. |
 | `TS2339` for `pipe`, `next` or `complete` on an output | The output is an `OutputEmitterRef`. Use `outputToObservable()` for RxJS and `emit()` to emit. |
 | Assignment to a read-only signal input | Supply the input through a binding or `ComponentRef.setInput()`. Keep writable application state in a separate field or signal. |
 | A signal read returns another function instead of the product | The input may itself accept a signal. Read both layers; see [Inputs Whose Value Is a Signal]({{ site.baseurl }}{% link _pages/home/updating-to-version-221121.24/signal-api-changes.md %}#inputs-whose-value-is-a-signal). |
@@ -60,6 +60,7 @@ For a failed Angular migration, select `@angular/core` or the relevant Angular p
 | Symptom | What to check |
 | --- | --- |
 | Resolved origin is rejected with `400 Bad Request` | Check `SSR_ALLOWED_ORIGINS`, protocol, port and the Express `trust proxy` configuration. |
+| `500` with `URL with hostname "..." is not allowed` in the server log | Add that hostname to `NG_ALLOWED_HOSTS` where the server process starts. An assignment inside an npm script overrides a value set outside it. See [Where to Set the Allowed Hosts]({{ site.baseurl }}{% link _pages/home/updating-to-version-221121.24/ssr-and-hydration.md %}#where-to-set-the-allowed-hosts). |
 | Forwarded origin is accepted but Angular rejects the raw host | Add the actual host received by the engine to `NG_ALLOWED_HOSTS`. Depending on error handling, this can produce an error response or fallback HTML. |
 | Request through `127.0.0.1` fails while `localhost` works | They are different hostnames. Allow the one used by the request. |
 | Response is `200` but contains only an application shell | Inspect server logs for backend/render failures or timeouts. Confirm that the response contains Commerce content before treating it as successful SSR. |

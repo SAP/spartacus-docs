@@ -48,6 +48,49 @@ For example, `ConsentManagementFormComponent` uses `changes.disabled` to restore
 
 Keep this behavior if you copy or override either hook. In tests, change the input with `setInput()` and run change detection so Angular calls the hook.
 
+### Inputs That the Component Also Updates
+
+Some inputs are also changed by the component itself, for example when a tab, menu or card toggles its own state. These inputs use `model()` instead of `input()`. A model is a writable signal:
+
+~~~ts
+// Before
+this.isOpen = true;
+const open = this.isOpen;
+
+// After
+this.isOpen.set(true);
+const open = this.isOpen();
+~~~
+
+Each model also adds an output named after the input with a `Change` suffix, such as `isOpenChange`. Existing one-way bindings like `[isOpen]="value"` keep working. You can use the two-way form `[(isOpen)]="value"` if the parent needs the component's updates.
+
+| Class | Model inputs |
+| --- | --- |
+| TabComponent | `tabs` |
+| MessageComponent | `showBody` |
+| NavigationUIComponent | `isOpen` |
+| PageSlotComponent | `hasComponents` |
+| CardComponent | `editMode`, `isDefault` |
+| ViewComponent | `position` |
+| StarRatingComponent | `rating` |
+| FocusDirective, LockFocusDirective, TrapFocusDirective, AutoFocusDirective and other keyboard focus directives | `tabindex` |
+| AddToCartComponent | `showQuantity`, `pickupStore` |
+| CartItemListComponent | `readonly`, `hasHeader`, `options`, `promotionLocation` |
+| OrderConfirmationShippingComponent | `showItemList` |
+| ConsignmentTrackingComponent | `consignment` |
+| DisableInfoComponent | `displayInfoConfig` |
+| PickupInStoreOrderConsignmentContainerComponent | `pointOfService$` |
+| PickUpItemsDetailsComponent | `showEdit`, `itemsDetails` |
+| ProductImageZoomDialogComponent | `galleryIndex` |
+| ProductVariantStyleIconsComponent | `variants` |
+| OpfCheckoutTermsAndConditionsAlertComponent | `isVisible` |
+
+The keyboard focus directives inherit `tabindex` from their common base class. In a subclass, replace `this.tabindex = value` with `this.tabindex.set(value)`.
+
+If you open a dialog component through `LaunchDialogService` and set an input on its instance, call `set()` on the model. For example, use `instance.galleryIndex.set(index)` for `ProductImageZoomDialogComponent`.
+
+In tests, set a model input with `setInput()`, just like a read-only signal input.
+
 ## Host Bindings
 
 Update host expressions that read a migrated input to call the signal. For example, a customer component can bind its disabled class through host metadata:
@@ -59,6 +102,19 @@ host: {
 ~~~
 
 Without the parentheses, the expression reads the signal function rather than its boolean value. Apply the same change to getters used by `@HostBinding`.
+
+Spartacus moved some of its own host bindings from `@HostBinding` on an input to the `host` metadata of the component or directive. The rendered classes, attributes and style properties are unchanged:
+
+| Class | Input | Host binding |
+| --- | --- | --- |
+| NavigationUIComponent | `flyout`, `isOpen` | `class.flyout`, `class.is-open` |
+| PageSlotComponent | `isPageFold`, `hasComponents` | `class.page-fold`, `class.has-components` |
+| ItemCounterComponent | `readonly` | `class.readonly` |
+| ViewComponent | `position` | `attr.position`, `style.--cx-view-position` |
+| StarRatingComponent | `disabled`, `rating` | `attr.disabled`, `style.--star-fill` |
+| Keyboard focus directives | `tabindex` | `attr.tabindex` |
+
+If a subclass redeclared one of these inputs with `@Input() @HostBinding(...)`, remove the redeclaration. The base class already applies the host binding. If you need a different value, add your own `host` binding or `@HostBinding` getter that reads the signal, for example `this.isOpen()`.
 
 ## Signal Queries
 

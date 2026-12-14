@@ -27,6 +27,41 @@ $env:NG_ALLOWED_HOSTS = 'store.example.com'
 node dist/my-storefront/server/server.mjs
 ~~~
 
+### Where to Set the Allowed Hosts
+
+Set `NG_ALLOWED_HOSTS` in the environment of the process that starts the SSR server. Which place applies depends on how you start it:
+
+| How the server starts | Where to set `NG_ALLOWED_HOSTS` |
+| --- | --- |
+| npm script, such as `npm run serve:ssr` | In the script in `package.json`. |
+| `node .../server.mjs` directly | In the same command or in the shell before it. |
+| Docker, Kubernetes, PM2, systemd or another process manager | In the environment configuration of the container or service. |
+| A hosting platform | In the platform's environment variable settings for the SSR application. |
+
+An assignment inside an npm script takes precedence over the same variable set outside. For example, `NG_ALLOWED_HOSTS=store.example.com npm run serve:ssr` has no effect if the script itself contains `NG_ALLOWED_HOSTS=localhost`. Edit the script instead:
+
+~~~json
+"serve:ssr": "NG_ALLOWED_HOSTS=localhost,store.example.com node dist/my-storefront/server/server.mjs"
+~~~
+
+Include every hostname clients use to reach the server. Examples include the public domain, an internal hostname used by a load balancer or health check, and `localhost` for local tests. `localhost` and `127.0.0.1` are different hostnames; add both if you use both. A leading wildcard such as `*.example.com` allows all subdomains of `example.com`. Avoid `*`, which disables the check.
+
+The inline `VAR=value command` syntax does not work in the Windows Command Prompt. Use PowerShell as shown above, or install the `cross-env` package and use it in the npm script:
+
+~~~json
+"serve:ssr": "cross-env NG_ALLOWED_HOSTS=localhost node dist/my-storefront/server/server.mjs"
+~~~
+
+### Recognizing a Rejected Host
+
+When the request's hostname is not in the list, the server log contains an error similar to the following:
+
+~~~text
+ERROR: URL with hostname "127.0.0.1" is not allowed.Please provide a list of allowed hosts in the "allowedHosts" option in the "CommonEngine" constructor.
+~~~
+
+With the default Spartacus server, the response is `500 Internal Server Error`; custom error handling can return fallback HTML instead. To fix it, add the hostname from the message to `NG_ALLOWED_HOSTS` and restart the server.
+
 ## Trusted Proxy Origins
 
 Behind a reverse proxy, the public origin may come from `X-Forwarded-Host` and `X-Forwarded-Proto`. Angular's host validation does not validate that forwarded origin. Configure Express `trust proxy` for your deployment's proxies and enable Spartacus origin validation.

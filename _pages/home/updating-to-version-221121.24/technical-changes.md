@@ -42,6 +42,12 @@ The Angular update also applies compatibility migrations to your application. De
 
 Read the migration log and inspect these changes before changing the corresponding settings yourself. The official [Angular update guide](https://angular.dev/update-guide?v=21.0-22.0&l=3) provides the Angular-specific requirements.
 
+## App Initializers
+
+Spartacus registers its application initializers with `provideAppInitializer()` instead of the deprecated `APP_INITIALIZER` provider objects. Exported initializer factories keep their signatures, and initializers still run in provider order. An application bootstrapped normally needs no change.
+
+Each initializer now resolves its dependencies when it runs. If a unit test reads `APP_INITIALIZER` and calls a Spartacus initializer directly, call it inside `TestBed.runInInjectionContext(() => initializer())`; otherwise Angular throws `NG0203`.
+
 ## Framework Templates
 
 Spartacus templates adopt `@if`, `@for` and `@switch`, ordinary class bindings, and self-closing tags for empty component elements. Customer templates using removed component fields still need manual changes.

@@ -13,11 +13,11 @@
   "absentConstructor": "An empty after declaration for a constructor means no explicit constructor is declared. Check inherited signatures before choosing a super() call.",
   "missingTypes": "A null type means the source snapshot has no explicit type or the type cannot be represented here; use its declaration and the target package types.",
   "counts": {
-    "signal-input-output-query": 292,
+    "signal-input-output-query": 406,
     "constructor": 923,
     "export-declaration-change": 11,
     "removed-member": 48,
-    "member-declaration-change": 127,
+    "member-declaration-change": 126,
     "removed-export": 9,
     "retired-package-export": 83
   },
@@ -252,6 +252,24 @@
       "action": "Conditional schematic migration",
       "migration": "11-migration-v221121_24-constructor-deprecations",
       "guide": "/customer-code-migration-221121-24/",
+      "source": "feature-libs/asm/components/csagent-login-form/csagent-login-form.component.ts"
+    },
+    {
+      "importPath": "@spartacus/asm/components",
+      "symbol": "CSAgentLoginFormComponent",
+      "member": "csAgentTokenLoading",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").InputSignal<boolean>",
+      "before": [
+        "@Input() csAgentTokenLoading;"
+      ],
+      "after": [
+        "readonly csAgentTokenLoading = input(false);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
       "source": "feature-libs/asm/components/csagent-login-form/csagent-login-form.component.ts"
     },
     {
@@ -1157,6 +1175,78 @@
     {
       "importPath": "@spartacus/cart/base/components",
       "symbol": "CartItemListComponent",
+      "member": "hasHeader",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").ModelSignal<boolean>",
+      "before": [
+        "@Input() hasHeader: boolean;"
+      ],
+      "after": [
+        "readonly hasHeader = model<boolean>(true);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/cart/base/components/cart-shared/cart-item-list/cart-item-list.component.ts"
+    },
+    {
+      "importPath": "@spartacus/cart/base/components",
+      "symbol": "CartItemListComponent",
+      "member": "options",
+      "kind": "signal-input-output-query",
+      "beforeType": "CartItemComponentOptions",
+      "afterType": "import(\"@angular/core\").ModelSignal<CartItemComponentOptions>",
+      "before": [
+        "@Input() options: CartItemComponentOptions;"
+      ],
+      "after": [
+        "readonly options = model<CartItemComponentOptions>({ isSaveForLater: false, optionalBtn: null, displayAddToCart: false, });"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/cart/base/components/cart-shared/cart-item-list/cart-item-list.component.ts"
+    },
+    {
+      "importPath": "@spartacus/cart/base/components",
+      "symbol": "CartItemListComponent",
+      "member": "promotionLocation",
+      "kind": "signal-input-output-query",
+      "beforeType": "PromotionLocation",
+      "afterType": "import(\"@angular/core\").ModelSignal<PromotionLocation>",
+      "before": [
+        "@Input() promotionLocation: PromotionLocation;"
+      ],
+      "after": [
+        "readonly promotionLocation = model<PromotionLocation>( PromotionLocation.ActiveCart );"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/cart/base/components/cart-shared/cart-item-list/cart-item-list.component.ts"
+    },
+    {
+      "importPath": "@spartacus/cart/base/components",
+      "symbol": "CartItemListComponent",
+      "member": "readonly",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").ModelSignal<boolean>",
+      "before": [
+        "@Input() readonly: boolean;"
+      ],
+      "after": [
+        "readonly readonly = model<boolean>(false);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/cart/base/components/cart-shared/cart-item-list/cart-item-list.component.ts"
+    },
+    {
+      "importPath": "@spartacus/cart/base/components",
+      "symbol": "CartItemListComponent",
       "member": "setLoading",
       "kind": "removed-member",
       "beforeType": null,
@@ -1400,6 +1490,78 @@
       "action": "Conditional schematic migration",
       "migration": "11-migration-v221121_24-constructor-deprecations",
       "guide": "/customer-code-migration-221121-24/",
+      "source": "feature-libs/cart/base/components/add-to-cart/add-to-cart.component.ts"
+    },
+    {
+      "importPath": "@spartacus/cart/base/components/add-to-cart",
+      "symbol": "AddToCartComponent",
+      "member": "options",
+      "kind": "signal-input-output-query",
+      "beforeType": "CartItemComponentOptions",
+      "afterType": "import(\"@angular/core\").InputSignal<CartItemComponentOptions | undefined>",
+      "before": [
+        "@Input() options: CartItemComponentOptions;"
+      ],
+      "after": [
+        "readonly options = input<CartItemComponentOptions>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/cart/base/components/add-to-cart/add-to-cart.component.ts"
+    },
+    {
+      "importPath": "@spartacus/cart/base/components/add-to-cart",
+      "symbol": "AddToCartComponent",
+      "member": "pickupStore",
+      "kind": "signal-input-output-query",
+      "beforeType": "string | undefined",
+      "afterType": "import(\"@angular/core\").ModelSignal<string | undefined>",
+      "before": [
+        "@Input() pickupStore: string | undefined;"
+      ],
+      "after": [
+        "readonly pickupStore = model<string>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/cart/base/components/add-to-cart/add-to-cart.component.ts"
+    },
+    {
+      "importPath": "@spartacus/cart/base/components/add-to-cart",
+      "symbol": "AddToCartComponent",
+      "member": "savedCart",
+      "kind": "signal-input-output-query",
+      "beforeType": "Cart | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<Cart | undefined>",
+      "before": [
+        "@Input() savedCart: Cart | undefined;"
+      ],
+      "after": [
+        "readonly savedCart = input<Cart>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/cart/base/components/add-to-cart/add-to-cart.component.ts"
+    },
+    {
+      "importPath": "@spartacus/cart/base/components/add-to-cart",
+      "symbol": "AddToCartComponent",
+      "member": "showQuantity",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").ModelSignal<boolean>",
+      "before": [
+        "@Input() showQuantity;"
+      ],
+      "after": [
+        "readonly showQuantity = model(true);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
       "source": "feature-libs/cart/base/components/add-to-cart/add-to-cart.component.ts"
     },
     {
@@ -2873,6 +3035,24 @@
     {
       "importPath": "@spartacus/cart/wish-list/components",
       "symbol": "WishListItemComponent",
+      "member": "isLoading",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").InputSignal<boolean>",
+      "before": [
+        "@Input() isLoading;"
+      ],
+      "after": [
+        "readonly isLoading = input(false);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/cart/wish-list/components/wish-list-item/wish-list-item.component.ts"
+    },
+    {
+      "importPath": "@spartacus/cart/wish-list/components",
+      "symbol": "WishListItemComponent",
       "member": "remove",
       "kind": "signal-input-output-query",
       "beforeType": "EventEmitter<OrderEntry>",
@@ -4102,6 +4282,60 @@
       ],
       "after": [
         "readonly loading = input<boolean>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/checkout/base/components/checkout-payment-method/checkout-payment-form/checkout-payment-form.component.ts"
+    },
+    {
+      "importPath": "@spartacus/checkout/base/components",
+      "symbol": "CheckoutPaymentFormComponent",
+      "member": "paymentDetails",
+      "kind": "signal-input-output-query",
+      "beforeType": "PaymentDetails | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<PaymentDetails | undefined>",
+      "before": [
+        "@Input() paymentDetails?: PaymentDetails;"
+      ],
+      "after": [
+        "readonly paymentDetails = input<PaymentDetails>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/checkout/base/components/checkout-payment-method/checkout-payment-form/checkout-payment-form.component.ts"
+    },
+    {
+      "importPath": "@spartacus/checkout/base/components",
+      "symbol": "CheckoutPaymentFormComponent",
+      "member": "paymentMethodsCount",
+      "kind": "signal-input-output-query",
+      "beforeType": "number",
+      "afterType": "import(\"@angular/core\").InputSignal<number | undefined>",
+      "before": [
+        "@Input() paymentMethodsCount: number;"
+      ],
+      "after": [
+        "readonly paymentMethodsCount = input<number>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/checkout/base/components/checkout-payment-method/checkout-payment-form/checkout-payment-form.component.ts"
+    },
+    {
+      "importPath": "@spartacus/checkout/base/components",
+      "symbol": "CheckoutPaymentFormComponent",
+      "member": "setAsDefaultField",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").InputSignal<boolean | undefined>",
+      "before": [
+        "@Input() setAsDefaultField: boolean;"
+      ],
+      "after": [
+        "readonly setAsDefaultField = input<boolean>();"
       ],
       "action": "Manual review",
       "migration": null,
@@ -9291,6 +9525,24 @@
       "source": "integration-libs/opf/b2b-checkout/components/opf-b2b-checkout-payment-type/opf-b2b-checkout-payment-type.component.ts"
     },
     {
+      "importPath": "@spartacus/opf/b2b-checkout/components",
+      "symbol": "OpfB2bCheckoutPlaceOrderComponent",
+      "member": "isDisabled",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<boolean | undefined>",
+      "before": [
+        "@Input() isDisabled?: boolean;"
+      ],
+      "after": [
+        "readonly isDisabled = input<boolean | undefined>(false);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "integration-libs/opf/b2b-checkout/components/opf-b2b-checkout-place-order/opf-b2b-checkout-place-order.component.ts"
+    },
+    {
       "importPath": "@spartacus/opf/b2b-checkout/core",
       "symbol": "OpfB2bCheckoutPaymentTypeService",
       "member": "constructor",
@@ -9325,6 +9577,24 @@
     {
       "importPath": "@spartacus/opf/checkout/components",
       "symbol": "OpfCheckoutPaymentsComponent",
+      "member": "disabled",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").InputSignal<boolean>",
+      "before": [
+        "@Input() disabled;"
+      ],
+      "after": [
+        "readonly disabled = input(true);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "integration-libs/opf/checkout/components/opf-checkout-payments/opf-checkout-payments.component.ts"
+    },
+    {
+      "importPath": "@spartacus/opf/checkout/components",
+      "symbol": "OpfCheckoutPaymentsComponent",
       "member": "elementsPerPage",
       "kind": "signal-input-output-query",
       "beforeType": "number",
@@ -9334,6 +9604,42 @@
       ],
       "after": [
         "readonly elementsPerPage = input<number>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "integration-libs/opf/checkout/components/opf-checkout-payments/opf-checkout-payments.component.ts"
+    },
+    {
+      "importPath": "@spartacus/opf/checkout/components",
+      "symbol": "OpfCheckoutPaymentsComponent",
+      "member": "explicitTermsAndConditions",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean | null | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<boolean | null | undefined | undefined>",
+      "before": [
+        "@Input() explicitTermsAndConditions: boolean | null | undefined;"
+      ],
+      "after": [
+        "readonly explicitTermsAndConditions = input<boolean | null | undefined>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "integration-libs/opf/checkout/components/opf-checkout-payments/opf-checkout-payments.component.ts"
+    },
+    {
+      "importPath": "@spartacus/opf/checkout/components",
+      "symbol": "OpfCheckoutPaymentsComponent",
+      "member": "forceDefaultPaymentOptionInputSelection",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<boolean | undefined>",
+      "before": [
+        "@Input() forceDefaultPaymentOptionInputSelection?;"
+      ],
+      "after": [
+        "readonly forceDefaultPaymentOptionInputSelection = input<boolean | undefined>( false );"
       ],
       "action": "Manual review",
       "migration": null,
@@ -9406,6 +9712,24 @@
       ],
       "after": [
         "readonly isHeadingDisplayed = input<boolean | undefined>(true);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "integration-libs/opf/checkout/components/opf-checkout-payments/opf-checkout-payments.component.ts"
+    },
+    {
+      "importPath": "@spartacus/opf/checkout/components",
+      "symbol": "OpfCheckoutPaymentsComponent",
+      "member": "isPaymentInfoMessageEnabled",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<boolean | undefined>",
+      "before": [
+        "@Input() isPaymentInfoMessageEnabled?;"
+      ],
+      "after": [
+        "readonly isPaymentInfoMessageEnabled = input<boolean | undefined>(true);"
       ],
       "action": "Manual review",
       "migration": null,
@@ -9559,6 +9883,42 @@
     {
       "importPath": "@spartacus/opf/checkout/components",
       "symbol": "OpfCheckoutReviewCartDetailsComponent",
+      "member": "cart",
+      "kind": "signal-input-output-query",
+      "beforeType": "Cart | null",
+      "afterType": "import(\"@angular/core\").InputSignal<Cart | null | undefined>",
+      "before": [
+        "@Input() cart: Cart | null;"
+      ],
+      "after": [
+        "readonly cart = input<Cart | null>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "integration-libs/opf/checkout/components/opf-checkout-review-cart-details/opf-checkout-review-cart-details.component.ts"
+    },
+    {
+      "importPath": "@spartacus/opf/checkout/components",
+      "symbol": "OpfCheckoutReviewCartDetailsComponent",
+      "member": "entries",
+      "kind": "signal-input-output-query",
+      "beforeType": "any[] | null",
+      "afterType": "import(\"@angular/core\").InputSignal<any[] | null | undefined>",
+      "before": [
+        "@Input() entries: any[] | null;"
+      ],
+      "after": [
+        "readonly entries = input<any[] | null>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "integration-libs/opf/checkout/components/opf-checkout-review-cart-details/opf-checkout-review-cart-details.component.ts"
+    },
+    {
+      "importPath": "@spartacus/opf/checkout/components",
+      "symbol": "OpfCheckoutReviewCartDetailsComponent",
       "member": "isAddressCardVisible",
       "kind": "signal-input-output-query",
       "beforeType": "boolean",
@@ -9604,6 +9964,24 @@
       ],
       "after": [
         "readonly isExplicit = input<boolean | null>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "integration-libs/opf/checkout/components/opf-checkout-terms-and-conditions-alert/opf-checkout-terms-and-conditions-alert.component.ts"
+    },
+    {
+      "importPath": "@spartacus/opf/checkout/components",
+      "symbol": "OpfCheckoutTermsAndConditionsAlertComponent",
+      "member": "isVisible",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").ModelSignal<boolean | undefined>",
+      "before": [
+        "@Input() isVisible: boolean;"
+      ],
+      "after": [
+        "readonly isVisible = model<boolean>();"
       ],
       "action": "Manual review",
       "migration": null,
@@ -9943,6 +10321,24 @@
     {
       "importPath": "@spartacus/order/components",
       "symbol": "ConsignmentTrackingComponent",
+      "member": "consignment",
+      "kind": "signal-input-output-query",
+      "beforeType": "Consignment",
+      "afterType": "import(\"@angular/core\").ModelSignal<Consignment | undefined>",
+      "before": [
+        "@Input() consignment: Consignment;"
+      ],
+      "after": [
+        "readonly consignment = model<Consignment>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/order/components/order-details/order-detail-items/consignment-tracking/consignment-tracking.component.ts"
+    },
+    {
+      "importPath": "@spartacus/order/components",
+      "symbol": "ConsignmentTrackingComponent",
       "member": "constructor",
       "kind": "constructor",
       "beforeType": null,
@@ -9973,6 +10369,42 @@
       "migration": null,
       "guide": "/signal-apis-221121-24/",
       "source": "feature-libs/order/components/order-details/order-detail-items/consignment-tracking/consignment-tracking.component.ts"
+    },
+    {
+      "importPath": "@spartacus/order/components",
+      "symbol": "MyAccountV2ConsignmentEntriesComponent",
+      "member": "consignments",
+      "kind": "signal-input-output-query",
+      "beforeType": "ConsignmentView[] | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<ConsignmentView[] | undefined>",
+      "before": [
+        "@Input() consignments?: ConsignmentView[];"
+      ],
+      "after": [
+        "readonly consignments = input<ConsignmentView[]>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/order/components/order-history/my-account-v2/consignment-entries/my-account-v2-consignment-entries.component.ts"
+    },
+    {
+      "importPath": "@spartacus/order/components",
+      "symbol": "MyAccountV2ConsignmentEntriesComponent",
+      "member": "orderCode",
+      "kind": "signal-input-output-query",
+      "beforeType": "string | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<string | undefined>",
+      "before": [
+        "@Input() orderCode?: string;"
+      ],
+      "after": [
+        "readonly orderCode = input<string>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/order/components/order-history/my-account-v2/consignment-entries/my-account-v2-consignment-entries.component.ts"
     },
     {
       "importPath": "@spartacus/order/components",
@@ -10124,6 +10556,24 @@
     },
     {
       "importPath": "@spartacus/order/components",
+      "symbol": "OrderConfirmationShippingComponent",
+      "member": "showItemList",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").ModelSignal<boolean>",
+      "before": [
+        "@Input() showItemList: boolean;"
+      ],
+      "after": [
+        "readonly showItemList = model<boolean>(true);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/order/components/order-confirmation/order-confirmation-shipping/order-confirmation-shipping.component.ts"
+    },
+    {
+      "importPath": "@spartacus/order/components",
       "symbol": "OrderConfirmationThankYouMessageComponent",
       "member": "constructor",
       "kind": "constructor",
@@ -10166,6 +10616,24 @@
       ],
       "after": [
         "readonly buyItAgainTranslation = input<string>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/order/components/order-details/order-detail-items/order-consigned-entries/order-consigned-entries.component.ts"
+    },
+    {
+      "importPath": "@spartacus/order/components",
+      "symbol": "OrderConsignedEntriesComponent",
+      "member": "consignments",
+      "kind": "signal-input-output-query",
+      "beforeType": "Consignment[]",
+      "afterType": "import(\"@angular/core\").InputSignal<Consignment[] | undefined>",
+      "before": [
+        "@Input() consignments: Consignment[];"
+      ],
+      "after": [
+        "readonly consignments = input<Consignment[]>();"
       ],
       "action": "Manual review",
       "migration": null,
@@ -10898,6 +11366,24 @@
     },
     {
       "importPath": "@spartacus/order/document-flow/components",
+      "symbol": "OrderDocumentOrderEntryListComponent",
+      "member": "entries",
+      "kind": "signal-input-output-query",
+      "beforeType": "OrderSubsequentDocumentEntry[] | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<OrderSubsequentDocumentEntry[] | undefined>",
+      "before": [
+        "@Input() entries?: OrderSubsequentDocumentEntry[];"
+      ],
+      "after": [
+        "readonly entries = input<OrderSubsequentDocumentEntry[]>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/order/document-flow/components/order-document-flow-dialog/order-document-order-entry-list/order-document-order-entry-list.component.ts"
+    },
+    {
+      "importPath": "@spartacus/order/document-flow/components",
       "symbol": "OrderSubsequentDocumentListComponent",
       "member": "documentSelected",
       "kind": "signal-input-output-query",
@@ -10953,6 +11439,24 @@
     {
       "importPath": "@spartacus/order/document-flow/components",
       "symbol": "OrderSubsequentDocumentNodeComponent",
+      "member": "documents",
+      "kind": "signal-input-output-query",
+      "beforeType": "OrderSubsequentDocument[]",
+      "afterType": "import(\"@angular/core\").InputSignal<OrderSubsequentDocument[] | undefined>",
+      "before": [
+        "@Input() documents: OrderSubsequentDocument[];"
+      ],
+      "after": [
+        "readonly documents = input<OrderSubsequentDocument[]>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/order/document-flow/components/order-document-flow-dialog/order-document-flow-list/order-subsequent-document-node.component.ts"
+    },
+    {
+      "importPath": "@spartacus/order/document-flow/components",
+      "symbol": "OrderSubsequentDocumentNodeComponent",
       "member": "documentSelected",
       "kind": "signal-input-output-query",
       "beforeType": "EventEmitter<OrderSubsequentDocument>",
@@ -10962,6 +11466,24 @@
       ],
       "after": [
         "readonly documentSelected = output<OrderSubsequentDocument>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/order/document-flow/components/order-document-flow-dialog/order-document-flow-list/order-subsequent-document-node.component.ts"
+    },
+    {
+      "importPath": "@spartacus/order/document-flow/components",
+      "symbol": "OrderSubsequentDocumentNodeComponent",
+      "member": "selectedDocument",
+      "kind": "signal-input-output-query",
+      "beforeType": "OrderSubsequentDocument | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<OrderSubsequentDocument | undefined>",
+      "before": [
+        "@Input() selectedDocument?: OrderSubsequentDocument;"
+      ],
+      "after": [
+        "readonly selectedDocument = input<OrderSubsequentDocument>();"
       ],
       "action": "Manual review",
       "migration": null,
@@ -11841,6 +12363,42 @@
     {
       "importPath": "@spartacus/organization/administration/components",
       "symbol": "CardComponent",
+      "member": "i18nRoot",
+      "kind": "signal-input-output-query",
+      "beforeType": "string",
+      "afterType": "import(\"@angular/core\").InputSignal<string | undefined>",
+      "before": [
+        "@Input() i18nRoot: string;"
+      ],
+      "after": [
+        "readonly i18nRoot = input<string>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/organization/administration/components/shared/card/card.component.ts"
+    },
+    {
+      "importPath": "@spartacus/organization/administration/components",
+      "symbol": "CardComponent",
+      "member": "showHint",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<boolean | undefined>",
+      "before": [
+        "@Input() showHint?;"
+      ],
+      "after": [
+        "readonly showHint = input<boolean | undefined>(false);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/organization/administration/components/shared/card/card.component.ts"
+    },
+    {
+      "importPath": "@spartacus/organization/administration/components",
+      "symbol": "CardComponent",
       "member": "subtitle",
       "kind": "signal-input-output-query",
       "beforeType": "string",
@@ -12117,6 +12675,24 @@
     {
       "importPath": "@spartacus/organization/administration/components",
       "symbol": "DeleteItemComponent",
+      "member": "additionalParam",
+      "kind": "signal-input-output-query",
+      "beforeType": "string | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<string | undefined>",
+      "before": [
+        "@Input() additionalParam?: string;"
+      ],
+      "after": [
+        "readonly additionalParam = input<string>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/organization/administration/components/shared/detail/delete-item-action/delete-item.component.ts"
+    },
+    {
+      "importPath": "@spartacus/organization/administration/components",
+      "symbol": "DeleteItemComponent",
       "member": "constructor",
       "kind": "constructor",
       "beforeType": null,
@@ -12128,6 +12704,24 @@
       "action": "Conditional schematic migration",
       "migration": "11-migration-v221121_24-constructor-deprecations",
       "guide": "/customer-code-migration-221121-24/",
+      "source": "feature-libs/organization/administration/components/shared/detail/delete-item-action/delete-item.component.ts"
+    },
+    {
+      "importPath": "@spartacus/organization/administration/components",
+      "symbol": "DeleteItemComponent",
+      "member": "i18nRoot",
+      "kind": "signal-input-output-query",
+      "beforeType": "string",
+      "afterType": "import(\"@angular/core\").InputSignal<string | undefined>",
+      "before": [
+        "@Input() i18nRoot: string;"
+      ],
+      "after": [
+        "readonly i18nRoot = input<string>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
       "source": "feature-libs/organization/administration/components/shared/detail/delete-item-action/delete-item.component.ts"
     },
     {
@@ -12184,6 +12778,42 @@
     },
     {
       "importPath": "@spartacus/organization/administration/components",
+      "symbol": "DisableInfoComponent",
+      "member": "displayInfoConfig",
+      "kind": "signal-input-output-query",
+      "beforeType": "{\n    disabledCreate?: boolean;\n    disabledEdit?: boolean;\n    disabledEnable?: boolean;\n    disabledDisable?: boolean;\n  }",
+      "afterType": "import(\"@angular/core\").ModelSignal<{\n    disabledCreate?: boolean;\n    disabledEdit?: boolean;\n    disabledEnable?: boolean;\n    disabledDisable?: boolean;\n  } | undefined>",
+      "before": [
+        "@Input() displayInfoConfig: { disabledCreate?: boolean; disabledEdit?: boolean; disabledEnable?: boolean; disabledDisable?: boolean; };"
+      ],
+      "after": [
+        "readonly displayInfoConfig = model<{ disabledCreate?: boolean; disabledEdit?: boolean; disabledEnable?: boolean; disabledDisable?: boolean; }>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/organization/administration/components/shared/detail/disable-info/disable-info.component.ts"
+    },
+    {
+      "importPath": "@spartacus/organization/administration/components",
+      "symbol": "DisableInfoComponent",
+      "member": "i18nRoot",
+      "kind": "signal-input-output-query",
+      "beforeType": "string",
+      "afterType": "import(\"@angular/core\").InputSignal<string | undefined>",
+      "before": [
+        "@Input() i18nRoot: string;"
+      ],
+      "after": [
+        "readonly i18nRoot = input<string>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/organization/administration/components/shared/detail/disable-info/disable-info.component.ts"
+    },
+    {
+      "importPath": "@spartacus/organization/administration/components",
       "symbol": "FormComponent",
       "member": "animateBack",
       "kind": "signal-input-output-query",
@@ -12214,6 +12844,24 @@
       "action": "Conditional schematic migration",
       "migration": "11-migration-v221121_24-constructor-deprecations",
       "guide": "/customer-code-migration-221121-24/",
+      "source": "feature-libs/organization/administration/components/shared/form/form.component.ts"
+    },
+    {
+      "importPath": "@spartacus/organization/administration/components",
+      "symbol": "FormComponent",
+      "member": "i18nRoot",
+      "kind": "signal-input-output-query",
+      "beforeType": "string",
+      "afterType": "import(\"@angular/core\").InputSignal<string | undefined>",
+      "before": [
+        "@Input() i18nRoot: string;"
+      ],
+      "after": [
+        "readonly i18nRoot = input<string>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
       "source": "feature-libs/organization/administration/components/shared/form/form.component.ts"
     },
     {
@@ -12314,6 +12962,24 @@
       "action": "Conditional schematic migration",
       "migration": "11-migration-v221121_24-constructor-deprecations",
       "guide": "/customer-code-migration-221121-24/",
+      "source": "feature-libs/organization/administration/components/shared/list/list.component.ts"
+    },
+    {
+      "importPath": "@spartacus/organization/administration/components",
+      "symbol": "ListComponent",
+      "member": "hideAddButton",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").InputSignal<boolean>",
+      "before": [
+        "@Input() hideAddButton;"
+      ],
+      "after": [
+        "readonly hideAddButton = input(false);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
       "source": "feature-libs/organization/administration/components/shared/list/list.component.ts"
     },
     {
@@ -12701,6 +13367,42 @@
     {
       "importPath": "@spartacus/organization/administration/components",
       "symbol": "ToggleStatusComponent",
+      "member": "disabled",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").InputSignal<boolean | undefined>",
+      "before": [
+        "@Input() disabled: boolean;"
+      ],
+      "after": [
+        "readonly disabled = input<boolean>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/organization/administration/components/shared/detail/toggle-status-action/toggle-status.component.ts"
+    },
+    {
+      "importPath": "@spartacus/organization/administration/components",
+      "symbol": "ToggleStatusComponent",
+      "member": "i18nRoot",
+      "kind": "signal-input-output-query",
+      "beforeType": "string",
+      "afterType": "import(\"@angular/core\").InputSignal<string | undefined>",
+      "before": [
+        "@Input() i18nRoot: string;"
+      ],
+      "after": [
+        "readonly i18nRoot = input<string>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/organization/administration/components/shared/detail/toggle-status-action/toggle-status.component.ts"
+    },
+    {
+      "importPath": "@spartacus/organization/administration/components",
+      "symbol": "ToggleStatusComponent",
       "member": "key",
       "kind": "signal-input-output-query",
       "beforeType": "string",
@@ -12954,6 +13656,24 @@
       "action": "Conditional schematic migration",
       "migration": "11-migration-v221121_24-constructor-deprecations",
       "guide": "/customer-code-migration-221121-24/",
+      "source": "feature-libs/organization/administration/components/unit/form/unit-form.component.ts"
+    },
+    {
+      "importPath": "@spartacus/organization/administration/components",
+      "symbol": "UnitFormComponent",
+      "member": "createChildUnit",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").InputSignal<boolean>",
+      "before": [
+        "@Input() createChildUnit;"
+      ],
+      "after": [
+        "readonly createChildUnit = input(false);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
       "source": "feature-libs/organization/administration/components/unit/form/unit-form.component.ts"
     },
     {
@@ -14476,6 +15196,24 @@
     },
     {
       "importPath": "@spartacus/pickup-in-store/components",
+      "symbol": "PickupInStoreOrderConsignmentContainerComponent",
+      "member": "pointOfService$",
+      "kind": "signal-input-output-query",
+      "beforeType": "Observable<PointOfService> | undefined",
+      "afterType": "import(\"@angular/core\").ModelSignal<Observable<PointOfService> | undefined>",
+      "before": [
+        "@Input() pointOfService$: Observable<PointOfService> | undefined;"
+      ],
+      "after": [
+        "readonly pointOfService$ = model<Observable<PointOfService>>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/pickup-in-store/components/container/pickup-in-store-order-consignment/pickup-in-store-order-consignment-container.component.ts"
+    },
+    {
+      "importPath": "@spartacus/pickup-in-store/components",
       "symbol": "PickUpItemsDetailsComponent",
       "member": "constructor",
       "kind": "constructor",
@@ -14488,6 +15226,42 @@
       "action": "Conditional schematic migration",
       "migration": "11-migration-v221121_24-constructor-deprecations",
       "guide": "/customer-code-migration-221121-24/",
+      "source": "feature-libs/pickup-in-store/components/container/pickup-items-details/pickup-items-details.component.ts"
+    },
+    {
+      "importPath": "@spartacus/pickup-in-store/components",
+      "symbol": "PickUpItemsDetailsComponent",
+      "member": "itemsDetails",
+      "kind": "signal-input-output-query",
+      "beforeType": "Observable<Array<DeliveryPointOfService>>",
+      "afterType": "import(\"@angular/core\").ModelSignal<Observable<Array<DeliveryPointOfService>> | undefined>",
+      "before": [
+        "@Input() itemsDetails: Observable<Array<DeliveryPointOfService>>;"
+      ],
+      "after": [
+        "readonly itemsDetails = model<Observable<Array<DeliveryPointOfService>>>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/pickup-in-store/components/container/pickup-items-details/pickup-items-details.component.ts"
+    },
+    {
+      "importPath": "@spartacus/pickup-in-store/components",
+      "symbol": "PickUpItemsDetailsComponent",
+      "member": "showEdit",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").ModelSignal<boolean | undefined>",
+      "before": [
+        "@Input() showEdit: boolean;"
+      ],
+      "after": [
+        "readonly showEdit = model<boolean>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
       "source": "feature-libs/pickup-in-store/components/container/pickup-items-details/pickup-items-details.component.ts"
     },
     {
@@ -14518,6 +15292,24 @@
       ],
       "after": [
         "readonly deliveryTabPanel = viewChild<TemplateRef<any>>('deliveryTabPanel');"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/pickup-in-store/components/presentational/pickup-options/pickup-options.component.ts"
+    },
+    {
+      "importPath": "@spartacus/pickup-in-store/components",
+      "symbol": "PickupOptionsComponent",
+      "member": "disableControls",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").InputSignal<boolean>",
+      "before": [
+        "@Input() disableControls;"
+      ],
+      "after": [
+        "readonly disableControls = input(false);"
       ],
       "action": "Manual review",
       "migration": null,
@@ -14581,6 +15373,24 @@
     {
       "importPath": "@spartacus/pickup-in-store/components",
       "symbol": "PickupOptionsComponent",
+      "member": "selectedOption",
+      "kind": "signal-input-output-query",
+      "beforeType": "PickupOption",
+      "afterType": "import(\"@angular/core\").InputSignal<PickupOption | undefined>",
+      "before": [
+        "@Input() selectedOption: PickupOption;"
+      ],
+      "after": [
+        "readonly selectedOption = input<PickupOption>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/pickup-in-store/components/presentational/pickup-options/pickup-options.component.ts"
+    },
+    {
+      "importPath": "@spartacus/pickup-in-store/components",
+      "symbol": "PickupOptionsComponent",
       "member": "tabComponent",
       "kind": "signal-input-output-query",
       "beforeType": "TabComponent | undefined",
@@ -14613,6 +15423,24 @@
       "migration": null,
       "guide": "/signal-apis-221121-24/",
       "source": "feature-libs/pickup-in-store/components/presentational/pickup-options/pickup-options.component.ts"
+    },
+    {
+      "importPath": "@spartacus/pickup-in-store/components",
+      "symbol": "StoreComponent",
+      "member": "storeDetails",
+      "kind": "signal-input-output-query",
+      "beforeType": "PointOfServiceStock",
+      "afterType": "import(\"@angular/core\").InputSignal<PointOfServiceStock>",
+      "before": [
+        "@Input() storeDetails: PointOfServiceStock;"
+      ],
+      "after": [
+        "readonly storeDetails = input<PointOfServiceStock>({});"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/pickup-in-store/components/presentational/store/store.component.ts"
     },
     {
       "importPath": "@spartacus/pickup-in-store/components",
@@ -14665,6 +15493,24 @@
       "migration": null,
       "guide": "/signal-apis-221121-24/",
       "source": "feature-libs/pickup-in-store/components/container/store-list/store-list.component.ts"
+    },
+    {
+      "importPath": "@spartacus/pickup-in-store/components",
+      "symbol": "StoreScheduleComponent",
+      "member": "storeDetails",
+      "kind": "signal-input-output-query",
+      "beforeType": "PointOfService",
+      "afterType": "import(\"@angular/core\").InputSignal<PointOfService>",
+      "before": [
+        "@Input() storeDetails: PointOfService;"
+      ],
+      "after": [
+        "readonly storeDetails = input<PointOfService>({});"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/pickup-in-store/components/presentational/store/store-schedule/store-schedule.component.ts"
     },
     {
       "importPath": "@spartacus/pickup-in-store/components",
@@ -15948,6 +16794,114 @@
     },
     {
       "importPath": "@spartacus/product-configurator/rulebased",
+      "symbol": "ConfiguratorMessageComponent",
+      "member": "iconType",
+      "kind": "signal-input-output-query",
+      "beforeType": "ICON_TYPE | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<ICON_TYPE | undefined>",
+      "before": [
+        "@Input() iconType?: ICON_TYPE;"
+      ],
+      "after": [
+        "readonly iconType = input<ICON_TYPE>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/product-configurator/rulebased/components/message/configurator-message.component.ts"
+    },
+    {
+      "importPath": "@spartacus/product-configurator/rulebased",
+      "symbol": "ConfiguratorMessageComponent",
+      "member": "idPrefix",
+      "kind": "signal-input-output-query",
+      "beforeType": "string | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<string | undefined>",
+      "before": [
+        "@Input() idPrefix?: string;"
+      ],
+      "after": [
+        "readonly idPrefix = input<string>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/product-configurator/rulebased/components/message/configurator-message.component.ts"
+    },
+    {
+      "importPath": "@spartacus/product-configurator/rulebased",
+      "symbol": "ConfiguratorMessageComponent",
+      "member": "messageClass",
+      "kind": "signal-input-output-query",
+      "beforeType": "string | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<string | undefined>",
+      "before": [
+        "@Input() messageClass?: string;"
+      ],
+      "after": [
+        "readonly messageClass = input<string>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/product-configurator/rulebased/components/message/configurator-message.component.ts"
+    },
+    {
+      "importPath": "@spartacus/product-configurator/rulebased",
+      "symbol": "ConfiguratorMessageComponent",
+      "member": "messages",
+      "kind": "signal-input-output-query",
+      "beforeType": "ConfiguratorTranslatableMessage[] | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<ConfiguratorTranslatableMessage[] | undefined>",
+      "before": [
+        "@Input() messages?: ConfiguratorTranslatableMessage[];"
+      ],
+      "after": [
+        "readonly messages = input<ConfiguratorTranslatableMessage[]>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/product-configurator/rulebased/components/message/configurator-message.component.ts"
+    },
+    {
+      "importPath": "@spartacus/product-configurator/rulebased",
+      "symbol": "ConfiguratorMessageComponent",
+      "member": "role",
+      "kind": "signal-input-output-query",
+      "beforeType": "string | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<string | undefined>",
+      "before": [
+        "@Input() role?: string;"
+      ],
+      "after": [
+        "readonly role = input<string>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/product-configurator/rulebased/components/message/configurator-message.component.ts"
+    },
+    {
+      "importPath": "@spartacus/product-configurator/rulebased",
+      "symbol": "ConfiguratorMessageComponent",
+      "member": "showIcon",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").InputSignal<boolean>",
+      "before": [
+        "@Input() showIcon;"
+      ],
+      "after": [
+        "readonly showIcon = input(false);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/product-configurator/rulebased/components/message/configurator-message.component.ts"
+    },
+    {
+      "importPath": "@spartacus/product-configurator/rulebased",
       "symbol": "ConfiguratorOverviewAttributeComponent",
       "member": "constructor",
       "kind": "constructor",
@@ -16058,6 +17012,24 @@
       "action": "Conditional schematic migration",
       "migration": "11-migration-v221121_24-constructor-deprecations",
       "guide": "/customer-code-migration-221121-24/",
+      "source": "feature-libs/product-configurator/rulebased/components/overview-filter/configurator-overview-filter.component.ts"
+    },
+    {
+      "importPath": "@spartacus/product-configurator/rulebased",
+      "symbol": "ConfiguratorOverviewFilterComponent",
+      "member": "showFilterBar",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").InputSignal<boolean>",
+      "before": [
+        "@Input() showFilterBar: boolean;"
+      ],
+      "after": [
+        "readonly showFilterBar = input<boolean>(true);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
       "source": "feature-libs/product-configurator/rulebased/components/overview-filter/configurator-overview-filter.component.ts"
     },
     {
@@ -16415,6 +17387,24 @@
     {
       "importPath": "@spartacus/product-configurator/rulebased",
       "symbol": "ConfiguratorShowMoreComponent",
+      "member": "attributeLabel",
+      "kind": "signal-input-output-query",
+      "beforeType": "string | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<string | undefined>",
+      "before": [
+        "@Input() attributeLabel?: string;"
+      ],
+      "after": [
+        "readonly attributeLabel = input<string>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/product-configurator/rulebased/components/show-more/configurator-show-more.component.ts"
+    },
+    {
+      "importPath": "@spartacus/product-configurator/rulebased",
+      "symbol": "ConfiguratorShowMoreComponent",
       "member": "constructor",
       "kind": "constructor",
       "beforeType": null,
@@ -16426,6 +17416,24 @@
       "action": "Conditional schematic migration",
       "migration": "11-migration-v221121_24-constructor-deprecations",
       "guide": "/customer-code-migration-221121-24/",
+      "source": "feature-libs/product-configurator/rulebased/components/show-more/configurator-show-more.component.ts"
+    },
+    {
+      "importPath": "@spartacus/product-configurator/rulebased",
+      "symbol": "ConfiguratorShowMoreComponent",
+      "member": "itemLabel",
+      "kind": "signal-input-output-query",
+      "beforeType": "string | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<string | undefined>",
+      "before": [
+        "@Input() itemLabel?: string;"
+      ],
+      "after": [
+        "readonly itemLabel = input<string>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
       "source": "feature-libs/product-configurator/rulebased/components/show-more/configurator-show-more.component.ts"
     },
     {
@@ -16467,6 +17475,24 @@
     {
       "importPath": "@spartacus/product-configurator/rulebased",
       "symbol": "ConfiguratorShowMoreComponent",
+      "member": "text",
+      "kind": "signal-input-output-query",
+      "beforeType": "string",
+      "afterType": "import(\"@angular/core\").InputSignal<string | undefined>",
+      "before": [
+        "@Input() text: string;"
+      ],
+      "after": [
+        "readonly text = input<string>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/product-configurator/rulebased/components/show-more/configurator-show-more.component.ts"
+    },
+    {
+      "importPath": "@spartacus/product-configurator/rulebased",
+      "symbol": "ConfiguratorShowMoreComponent",
       "member": "textSize",
       "kind": "signal-input-output-query",
       "beforeType": "number",
@@ -16476,6 +17502,24 @@
       ],
       "after": [
         "readonly textSize = input(60);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/product-configurator/rulebased/components/show-more/configurator-show-more.component.ts"
+    },
+    {
+      "importPath": "@spartacus/product-configurator/rulebased",
+      "symbol": "ConfiguratorShowMoreComponent",
+      "member": "valueLabel",
+      "kind": "signal-input-output-query",
+      "beforeType": "string | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<string | undefined>",
+      "before": [
+        "@Input() valueLabel?: string;"
+      ],
+      "after": [
+        "readonly valueLabel = input<string>();"
       ],
       "action": "Manual review",
       "migration": null,
@@ -17200,6 +18244,24 @@
     },
     {
       "importPath": "@spartacus/product/image-zoom/components",
+      "symbol": "ProductImageZoomDialogComponent",
+      "member": "galleryIndex",
+      "kind": "signal-input-output-query",
+      "beforeType": "number",
+      "afterType": "import(\"@angular/core\").ModelSignal<number | undefined>",
+      "before": [
+        "@Input() galleryIndex: number;"
+      ],
+      "after": [
+        "readonly galleryIndex = model<number>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/product/image-zoom/components/product-image-zoom/product-image-zoom-dialog/product-image-zoom-dialog.component.ts"
+    },
+    {
+      "importPath": "@spartacus/product/image-zoom/components",
       "symbol": "ProductImageZoomProductImagesComponent",
       "member": "constructor",
       "kind": "constructor",
@@ -17412,6 +18474,24 @@
     },
     {
       "importPath": "@spartacus/product/variants/components",
+      "symbol": "ProductVariantColorSelectorComponent",
+      "member": "variants",
+      "kind": "signal-input-output-query",
+      "beforeType": "BaseOption",
+      "afterType": "import(\"@angular/core\").InputSignal<BaseOption | undefined>",
+      "before": [
+        "@Input() variants: BaseOption;"
+      ],
+      "after": [
+        "readonly variants = input<BaseOption>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/product/variants/components/variant-color-selector/product-variant-color-selector.component.ts"
+    },
+    {
+      "importPath": "@spartacus/product/variants/components",
       "symbol": "ProductVariantsContainerComponent",
       "member": "constructor",
       "kind": "constructor",
@@ -17478,6 +18558,24 @@
     },
     {
       "importPath": "@spartacus/product/variants/components",
+      "symbol": "ProductVariantSizeSelectorComponent",
+      "member": "variants",
+      "kind": "signal-input-output-query",
+      "beforeType": "BaseOption",
+      "afterType": "import(\"@angular/core\").InputSignal<BaseOption | undefined>",
+      "before": [
+        "@Input() variants: BaseOption;"
+      ],
+      "after": [
+        "readonly variants = input<BaseOption>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/product/variants/components/variant-size-selector/product-variant-size-selector.component.ts"
+    },
+    {
+      "importPath": "@spartacus/product/variants/components",
       "symbol": "ProductVariantStyleSelectorComponent",
       "member": "constructor",
       "kind": "constructor",
@@ -17507,6 +18605,42 @@
       "migration": "11-migration-v221121_24-constructor-deprecations",
       "guide": "/customer-code-migration-221121-24/",
       "source": "feature-libs/product/variants/root/components/variant-style-icons/product-variant-style-icons.component.ts"
+    },
+    {
+      "importPath": "@spartacus/product/variants/root",
+      "symbol": "ProductVariantStyleIconsComponent",
+      "member": "variants",
+      "kind": "signal-input-output-query",
+      "beforeType": "VariantOption[]",
+      "afterType": "import(\"@angular/core\").ModelSignal<VariantOption[] | undefined>",
+      "before": [
+        "@Input() variants: VariantOption[];"
+      ],
+      "after": [
+        "readonly variants = model<VariantOption[]>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/product/variants/root/components/variant-style-icons/product-variant-style-icons.component.ts"
+    },
+    {
+      "importPath": "@spartacus/punchout/components",
+      "symbol": "PunchoutButtonsComponent",
+      "member": "removeCancelButton",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").InputSignal<boolean>",
+      "before": [
+        "@Input() removeCancelButton;"
+      ],
+      "after": [
+        "readonly removeCancelButton = input(false);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "integration-libs/punchout/components/punchout-buttons/punchout-buttons.component.ts"
     },
     {
       "importPath": "@spartacus/punchout/occ",
@@ -18228,6 +19362,24 @@
     },
     {
       "importPath": "@spartacus/storefinder/components",
+      "symbol": "ScheduleComponent",
+      "member": "location",
+      "kind": "signal-input-output-query",
+      "beforeType": "PointOfService",
+      "afterType": "import(\"@angular/core\").InputSignal<PointOfService>",
+      "before": [
+        "@Input() location: PointOfService;"
+      ],
+      "after": [
+        "readonly location = input<PointOfService>(undefined);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/storefinder/components/schedule-component/schedule.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefinder/components",
       "symbol": "StoreFinderGridComponent",
       "member": "constructor",
       "kind": "constructor",
@@ -18353,6 +19505,24 @@
     {
       "importPath": "@spartacus/storefinder/components",
       "symbol": "StoreFinderListItemComponent",
+      "member": "locationIndex",
+      "kind": "signal-input-output-query",
+      "beforeType": "number | null",
+      "afterType": "import(\"@angular/core\").InputSignal<number | null>",
+      "before": [
+        "@Input() locationIndex: number | null;"
+      ],
+      "after": [
+        "readonly locationIndex = input<number | null>(null);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/storefinder/components/store-finder-list-item/store-finder-list-item.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefinder/components",
+      "symbol": "StoreFinderListItemComponent",
       "member": "storeItemClick",
       "kind": "signal-input-output-query",
       "beforeType": "EventEmitter<number>",
@@ -18400,6 +19570,24 @@
       "action": "Conditional schematic migration",
       "migration": "11-migration-v221121_24-constructor-deprecations",
       "guide": "/customer-code-migration-221121-24/",
+      "source": "feature-libs/storefinder/components/store-finder-map/store-finder-map.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefinder/components",
+      "symbol": "StoreFinderMapComponent",
+      "member": "locations",
+      "kind": "signal-input-output-query",
+      "beforeType": "any[]",
+      "afterType": "import(\"@angular/core\").InputSignal<any[]>",
+      "before": [
+        "@Input() locations: any[];"
+      ],
+      "after": [
+        "readonly locations = input<any[]>(undefined);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
       "source": "feature-libs/storefinder/components/store-finder-map/store-finder-map.component.ts"
     },
     {
@@ -19145,6 +20333,42 @@
     {
       "importPath": "@spartacus/storefront",
       "symbol": "CardComponent",
+      "member": "editMode",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").ModelSignal<boolean>",
+      "before": [
+        "@Input() editMode;"
+      ],
+      "after": [
+        "readonly editMode = model(false);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/shared/components/card/card.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "CardComponent",
+      "member": "isDefault",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").ModelSignal<boolean>",
+      "before": [
+        "@Input() isDefault;"
+      ],
+      "after": [
+        "readonly isDefault = model(false);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/shared/components/card/card.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "CardComponent",
       "member": "role",
       "kind": "signal-input-output-query",
       "beforeType": "string",
@@ -19298,6 +20522,24 @@
       ],
       "after": [
         "readonly previousIcon = input(ICON_TYPE.CARET_LEFT);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/shared/components/carousel/carousel.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "CarouselComponent",
+      "member": "template",
+      "kind": "signal-input-output-query",
+      "beforeType": "TemplateRef<any>",
+      "afterType": "import(\"@angular/core\").InputSignal<TemplateRef<any> | undefined>",
+      "before": [
+        "@Input() template: TemplateRef<any>;"
+      ],
+      "after": [
+        "readonly template = input<TemplateRef<any>>();"
       ],
       "action": "Manual review",
       "migration": null,
@@ -19663,6 +20905,24 @@
     {
       "importPath": "@spartacus/storefront",
       "symbol": "ConsentManagementFormComponent",
+      "member": "consent",
+      "kind": "signal-input-output-query",
+      "beforeType": "AnonymousConsent | null",
+      "afterType": "import(\"@angular/core\").InputSignal<AnonymousConsent | null | undefined>",
+      "before": [
+        "@Input() consent: AnonymousConsent | null;"
+      ],
+      "after": [
+        "readonly consent = input<AnonymousConsent | null>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/cms-components/myaccount/consent-management/components/consent-form/consent-management-form.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "ConsentManagementFormComponent",
       "member": "consentChanged",
       "kind": "signal-input-output-query",
       "beforeType": "EventEmitter<{ given: boolean; template: ConsentTemplate; }>",
@@ -19690,6 +20950,24 @@
       ],
       "after": [
         "readonly disabled = input<boolean>(false);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/cms-components/myaccount/consent-management/components/consent-form/consent-management-form.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "ConsentManagementFormComponent",
+      "member": "requiredConsents",
+      "kind": "signal-input-output-query",
+      "beforeType": "string[]",
+      "afterType": "import(\"@angular/core\").InputSignal<string[]>",
+      "before": [
+        "@Input() requiredConsents: string[];"
+      ],
+      "after": [
+        "readonly requiredConsents = input<string[]>([]);"
       ],
       "action": "Manual review",
       "migration": null,
@@ -20096,6 +21374,24 @@
     },
     {
       "importPath": "@spartacus/storefront",
+      "symbol": "DomChangeDirective",
+      "member": "cxDomChangeTargetSelector",
+      "kind": "signal-input-output-query",
+      "beforeType": "string | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<string | undefined>",
+      "before": [
+        "@Input() cxDomChangeTargetSelector?: string;"
+      ],
+      "after": [
+        "readonly cxDomChangeTargetSelector = input<string>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/layout/a11y/on-dom-change/dom-change.directive.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
       "symbol": "ExportCsvFileService",
       "member": "constructor",
       "kind": "constructor",
@@ -20372,6 +21668,96 @@
     },
     {
       "importPath": "@spartacus/storefront",
+      "symbol": "FormErrorsComponent",
+      "member": "fallbackPrefix",
+      "kind": "signal-input-output-query",
+      "beforeType": "string",
+      "afterType": "import(\"@angular/core\").InputSignal<string>",
+      "before": [
+        "@Input() fallbackPrefix;"
+      ],
+      "after": [
+        "readonly fallbackPrefix = input('formErrors');"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/shared/components/form/form-errors/form-errors.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "FormErrorsComponent",
+      "member": "prefix",
+      "kind": "signal-input-output-query",
+      "beforeType": "string",
+      "afterType": "import(\"@angular/core\").InputSignal<string>",
+      "before": [
+        "@Input() prefix;"
+      ],
+      "after": [
+        "readonly prefix = input('formErrors.labeled');"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/shared/components/form/form-errors/form-errors.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "FormErrorsComponent",
+      "member": "translationParams",
+      "kind": "signal-input-output-query",
+      "beforeType": "{ [key: string]: string | null }",
+      "afterType": "import(\"@angular/core\").InputSignal<{\n    [key: string]: string | null;\n  } | undefined>",
+      "before": [
+        "@Input() translationParams: { [key: string]: string | null; };"
+      ],
+      "after": [
+        "readonly translationParams = input<{ [key: string]: string | null; }>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/shared/components/form/form-errors/form-errors.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "FormRequiredAsterisksComponent",
+      "member": "titleTranslation",
+      "kind": "signal-input-output-query",
+      "beforeType": "string | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<string | undefined>",
+      "before": [
+        "@Input() titleTranslation?: string;"
+      ],
+      "after": [
+        "readonly titleTranslation = input<string | undefined>('common.required');"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/shared/components/form/form-required-asterisks/form-required-asterisks.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "FormRequiredLegendComponent",
+      "member": "formLegendTranslation",
+      "kind": "signal-input-output-query",
+      "beforeType": "string | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<string | undefined>",
+      "before": [
+        "@Input() formLegendTranslation?: string;"
+      ],
+      "after": [
+        "readonly formLegendTranslation = input<string | undefined>( 'formLegend.required' );"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/shared/components/form/form-required-legend/form-required-legend.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
       "symbol": "GenericLinkComponent",
       "member": "constructor",
       "kind": "constructor",
@@ -20546,6 +21932,60 @@
     },
     {
       "importPath": "@spartacus/storefront",
+      "symbol": "HorizontalScrollingPositionDirective",
+      "member": "scrollingArea",
+      "kind": "signal-input-output-query",
+      "beforeType": "HTMLElement | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<HTMLElement | undefined>",
+      "before": [
+        "@Input() scrollingArea: HTMLElement | undefined;"
+      ],
+      "after": [
+        "readonly scrollingArea = input<HTMLElement>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/shared/directives/horizontal-scrolling-position/horizontal-scrolling-position.directive.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "HorizontalScrollingPositionDirective",
+      "member": "scrollingAreaEnd",
+      "kind": "signal-input-output-query",
+      "beforeType": "HTMLElement | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<HTMLElement | undefined>",
+      "before": [
+        "@Input() scrollingAreaEnd: HTMLElement | undefined;"
+      ],
+      "after": [
+        "readonly scrollingAreaEnd = input<HTMLElement>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/shared/directives/horizontal-scrolling-position/horizontal-scrolling-position.directive.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "HorizontalScrollingPositionDirective",
+      "member": "scrollingAreaStart",
+      "kind": "signal-input-output-query",
+      "beforeType": "HTMLElement | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<HTMLElement | undefined>",
+      "before": [
+        "@Input() scrollingAreaStart: HTMLElement | undefined;"
+      ],
+      "after": [
+        "readonly scrollingAreaStart = input<HTMLElement>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/shared/directives/horizontal-scrolling-position/horizontal-scrolling-position.directive.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
       "symbol": "ICON_TYPE",
       "member": null,
       "kind": "export-declaration-change",
@@ -20673,6 +22113,24 @@
       "migration": "11-migration-v221121_24-constructor-deprecations",
       "guide": "/customer-code-migration-221121-24/",
       "source": "core-libs/storefront/layout/loading/intersection.service.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "ItemCounterComponent",
+      "member": "readonly",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").InputSignal<boolean>",
+      "before": [
+        "@HostBinding('class.readonly') @Input() readonly;"
+      ],
+      "after": [
+        "readonly readonly = input(false);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/shared/components/item-counter/item-counter.component.ts"
     },
     {
       "importPath": "@spartacus/storefront",
@@ -20926,18 +22384,54 @@
       "importPath": "@spartacus/storefront",
       "symbol": "MediaComponent",
       "member": "container",
-      "kind": "member-declaration-change",
-      "beforeType": "| MediaContainer | Image | ImageGroup | ImageGroup[] | undefined",
-      "afterType": "any",
+      "kind": "signal-input-output-query",
+      "beforeType": "MediaInput | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<MediaInput | undefined>",
       "before": [
-        "@Input() container: MediaContainer | Image | ImageGroup | ImageGroup[] | undefined;"
+        "@Input() container: MediaInput | undefined;"
       ],
       "after": [
-        "@Input() container: MediaInput | undefined;"
+        "readonly container = input<MediaInput>();"
       ],
       "action": "Manual review",
       "migration": null,
-      "guide": "/technical-changes-221121-24/",
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/shared/components/media/media.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "MediaComponent",
+      "member": "elementType",
+      "kind": "signal-input-output-query",
+      "beforeType": "'img' | 'picture'",
+      "afterType": "import(\"@angular/core\").InputSignal<'img' | 'picture'>",
+      "before": [
+        "@Input() elementType: 'img' | 'picture';"
+      ],
+      "after": [
+        "readonly elementType = input<'img' | 'picture'>('img');"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/shared/components/media/media.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "MediaComponent",
+      "member": "fetchPriority",
+      "kind": "signal-input-output-query",
+      "beforeType": "ImageFetchPriority | null | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<ImageFetchPriority | null | undefined>",
+      "before": [
+        "@Input() fetchPriority?: ImageFetchPriority | null;"
+      ],
+      "after": [
+        "readonly fetchPriority = input<ImageFetchPriority | null>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
       "source": "core-libs/storefront/shared/components/media/media.component.ts"
     },
     {
@@ -20970,6 +22464,24 @@
       ],
       "after": [
         "readonly loaded = output<Boolean>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/shared/components/media/media.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "MediaComponent",
+      "member": "loading",
+      "kind": "signal-input-output-query",
+      "beforeType": "ImageLoadingStrategy | null",
+      "afterType": "import(\"@angular/core\").InputSignal<ImageLoadingStrategy | null>",
+      "before": [
+        "@Input() loading: ImageLoadingStrategy | null;"
+      ],
+      "after": [
+        "readonly loading = input<ImageLoadingStrategy | null>(this.loadingStrategy);"
       ],
       "action": "Manual review",
       "migration": null,
@@ -21120,6 +22632,60 @@
     },
     {
       "importPath": "@spartacus/storefront",
+      "symbol": "MessageComponent",
+      "member": "showBody",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").ModelSignal<boolean>",
+      "before": [
+        "@Input() showBody;"
+      ],
+      "after": [
+        "readonly showBody = model(false);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/cms-components/misc/message/message.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "MessageComponent",
+      "member": "text",
+      "kind": "signal-input-output-query",
+      "beforeType": "string",
+      "afterType": "import(\"@angular/core\").InputSignal<string | undefined>",
+      "before": [
+        "@Input() text: string;"
+      ],
+      "after": [
+        "readonly text = input<string>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/cms-components/misc/message/message.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "MessageComponent",
+      "member": "type",
+      "kind": "signal-input-output-query",
+      "beforeType": "GlobalMessageType",
+      "afterType": "import(\"@angular/core\").InputSignal<GlobalMessageType | undefined>",
+      "before": [
+        "@Input() type: GlobalMessageType;"
+      ],
+      "after": [
+        "readonly type = input<GlobalMessageType>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/cms-components/misc/message/message.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
       "symbol": "MessagingComponent",
       "member": "constructor",
       "kind": "constructor",
@@ -21166,6 +22732,24 @@
       ],
       "after": [
         "readonly itemClicked = output<{ item: MessageEventBoundItem; }>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/shared/components/chat-messaging/messaging/messaging.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "MessagingComponent",
+      "member": "messageEvents$",
+      "kind": "signal-input-output-query",
+      "beforeType": "Observable<Array<MessageEvent>>",
+      "afterType": "import(\"@angular/core\").InputSignal<Observable<Array<MessageEvent>> | undefined>",
+      "before": [
+        "@Input() messageEvents$: Observable<Array<MessageEvent>>;"
+      ],
+      "after": [
+        "readonly messageEvents$ = input<Observable<Array<MessageEvent>>>();"
       ],
       "action": "Manual review",
       "migration": null,
@@ -21399,6 +22983,24 @@
     {
       "importPath": "@spartacus/storefront",
       "symbol": "NavigationUIComponent",
+      "member": "flyout",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").InputSignal<boolean>",
+      "before": [
+        "@Input() @HostBinding('class.flyout') flyout;"
+      ],
+      "after": [
+        "readonly flyout = input(true);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/cms-components/navigation/navigation/navigation-ui.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "NavigationUIComponent",
       "member": "focusableNodeTitles",
       "kind": "signal-input-output-query",
       "beforeType": "boolean",
@@ -21408,6 +23010,24 @@
       ],
       "after": [
         "readonly focusableNodeTitles = input<boolean>(false);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/cms-components/navigation/navigation/navigation-ui.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "NavigationUIComponent",
+      "member": "isOpen",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").ModelSignal<boolean>",
+      "before": [
+        "@Input() @HostBinding('class.is-open') isOpen;"
+      ],
+      "after": [
+        "readonly isOpen = model(false);"
       ],
       "action": "Manual review",
       "migration": null,
@@ -21830,6 +23450,42 @@
       "action": "Conditional schematic migration",
       "migration": "11-migration-v221121_24-constructor-deprecations",
       "guide": "/customer-code-migration-221121-24/",
+      "source": "core-libs/storefront/cms-structure/page/slot/page-slot.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "PageSlotComponent",
+      "member": "hasComponents",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").ModelSignal<boolean>",
+      "before": [
+        "@HostBinding('class.has-components') @Input() hasComponents;"
+      ],
+      "after": [
+        "readonly hasComponents = model(false);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/cms-structure/page/slot/page-slot.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "PageSlotComponent",
+      "member": "isPageFold",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").InputSignal<boolean>",
+      "before": [
+        "@HostBinding('class.page-fold') @Input() isPageFold;"
+      ],
+      "after": [
+        "readonly isPageFold = input(false);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
       "source": "core-libs/storefront/cms-structure/page/slot/page-slot.component.ts"
     },
     {
@@ -22354,6 +24010,24 @@
     },
     {
       "importPath": "@spartacus/storefront",
+      "symbol": "ProductGridItemComponent",
+      "member": "itemIndex",
+      "kind": "signal-input-output-query",
+      "beforeType": "number | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<number | undefined>",
+      "before": [
+        "@Input() itemIndex?: number;"
+      ],
+      "after": [
+        "readonly itemIndex = input<number>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/cms-components/product/product-list/product-grid-item/product-grid-item.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
       "symbol": "ProductImagesComponent",
       "member": "constructor",
       "kind": "constructor",
@@ -22448,6 +24122,24 @@
       "action": "Conditional schematic migration",
       "migration": "11-migration-v221121_24-constructor-deprecations",
       "guide": "/customer-code-migration-221121-24/",
+      "source": "core-libs/storefront/cms-components/product/product-list/product-list-item/product-list-item.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "ProductListItemComponent",
+      "member": "itemIndex",
+      "kind": "signal-input-output-query",
+      "beforeType": "number | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<number | undefined>",
+      "before": [
+        "@Input() itemIndex?: number;"
+      ],
+      "after": [
+        "readonly itemIndex = input<number>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
       "source": "core-libs/storefront/cms-components/product/product-list/product-list-item/product-list-item.component.ts"
     },
     {
@@ -22711,6 +24403,24 @@
     {
       "importPath": "@spartacus/storefront",
       "symbol": "ProductViewComponent",
+      "member": "mode",
+      "kind": "signal-input-output-query",
+      "beforeType": "ViewModes",
+      "afterType": "import(\"@angular/core\").InputSignal<ViewModes | undefined>",
+      "before": [
+        "@Input() mode: ViewModes;"
+      ],
+      "after": [
+        "readonly mode = input<ViewModes>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/cms-components/product/product-list/product-view/product-view.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "ProductViewComponent",
       "member": "modeChange",
       "kind": "signal-input-output-query",
       "beforeType": "EventEmitter<ViewModes>",
@@ -22729,6 +24439,42 @@
     {
       "importPath": "@spartacus/storefront",
       "symbol": "ProgressButtonComponent",
+      "member": "ariaLabel",
+      "kind": "signal-input-output-query",
+      "beforeType": "string",
+      "afterType": "import(\"@angular/core\").InputSignal<string>",
+      "before": [
+        "@Input() ariaLabel: string;"
+      ],
+      "after": [
+        "readonly ariaLabel = input<string>('');"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/shared/components/progress-button/progress-button.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "ProgressButtonComponent",
+      "member": "class",
+      "kind": "signal-input-output-query",
+      "beforeType": "string",
+      "afterType": "import(\"@angular/core\").InputSignal<string>",
+      "before": [
+        "@Input() class: string;"
+      ],
+      "after": [
+        "readonly class = input<string>('');"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/shared/components/progress-button/progress-button.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "ProgressButtonComponent",
       "member": "clickEvent",
       "kind": "signal-input-output-query",
       "beforeType": "EventEmitter<void>",
@@ -22738,6 +24484,42 @@
       ],
       "after": [
         "readonly clickEvent = output<void>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/shared/components/progress-button/progress-button.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "ProgressButtonComponent",
+      "member": "disabled",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").InputSignal<boolean>",
+      "before": [
+        "@Input() disabled: boolean;"
+      ],
+      "after": [
+        "readonly disabled = input<boolean>(false);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/shared/components/progress-button/progress-button.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "ProgressButtonComponent",
+      "member": "loading",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").InputSignal<boolean>",
+      "before": [
+        "@Input() loading: boolean;"
+      ],
+      "after": [
+        "readonly loading = input<boolean>(false);"
       ],
       "action": "Manual review",
       "migration": null,
@@ -22761,6 +24543,24 @@
       "migration": null,
       "guide": "/signal-apis-221121-24/",
       "source": "core-libs/storefront/shared/lcp-context/provide-lcp-presence.directive.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "ReadMoreComponent",
+      "member": "maxLength",
+      "kind": "signal-input-output-query",
+      "beforeType": "number",
+      "afterType": "import(\"@angular/core\").InputSignal<number>",
+      "before": [
+        "@Input() maxLength;"
+      ],
+      "after": [
+        "readonly maxLength = input(300);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/shared/components/read-more/read-more.component.ts"
     },
     {
       "importPath": "@spartacus/storefront",
@@ -22792,6 +24592,24 @@
       ],
       "after": [
         "readonly readMoreI18nKey = input<(string | Translatable) | undefined>('common.readMore');"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/shared/components/read-more/read-more.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "ReadMoreComponent",
+      "member": "text",
+      "kind": "signal-input-output-query",
+      "beforeType": "string | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<string | undefined>",
+      "before": [
+        "@Input() text: string | undefined;"
+      ],
+      "after": [
+        "readonly text = input<string | undefined>('');"
       ],
       "action": "Manual review",
       "migration": null,
@@ -23156,6 +24974,42 @@
     },
     {
       "importPath": "@spartacus/storefront",
+      "symbol": "StarRatingComponent",
+      "member": "disabled",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").InputSignal<boolean>",
+      "before": [
+        "@Input() @HostBinding('attr.disabled') disabled;"
+      ],
+      "after": [
+        "readonly disabled = input(true);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/shared/components/star-rating/star-rating.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "StarRatingComponent",
+      "member": "rating",
+      "kind": "signal-input-output-query",
+      "beforeType": "number",
+      "afterType": "import(\"@angular/core\").ModelSignal<number>",
+      "before": [
+        "@Input() @HostBinding('style.--star-fill') rating: number;"
+      ],
+      "after": [
+        "readonly rating = model<number>(this.initialRate);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/shared/components/star-rating/star-rating.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
       "symbol": "StockNotificationComponent",
       "member": "constructor",
       "kind": "constructor",
@@ -23259,6 +25113,24 @@
     {
       "importPath": "@spartacus/storefront",
       "symbol": "TabComponent",
+      "member": "config",
+      "kind": "signal-input-output-query",
+      "beforeType": "TabConfig | any",
+      "afterType": "import(\"@angular/core\").InputSignal<TabConfig | any | undefined>",
+      "before": [
+        "@Input() config: TabConfig | any;"
+      ],
+      "after": [
+        "readonly config = input<TabConfig | any>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/cms-components/content/tab/tab.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "TabComponent",
       "member": "disabled",
       "kind": "signal-input-output-query",
       "beforeType": "boolean",
@@ -23286,6 +25158,42 @@
       ],
       "after": [
         "readonly tabHeaders = viewChildren<any>('tabHeader');"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/cms-components/content/tab/tab.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "TabComponent",
+      "member": "tabs",
+      "kind": "signal-input-output-query",
+      "beforeType": "Tab[] | any",
+      "afterType": "import(\"@angular/core\").ModelSignal<Tab[] | any | undefined>",
+      "before": [
+        "@Input() tabs: Tab[] | any;"
+      ],
+      "after": [
+        "readonly tabs = model<Tab[] | any>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/cms-components/content/tab/tab.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "TabComponent",
+      "member": "tabs$",
+      "kind": "signal-input-output-query",
+      "beforeType": "Observable<Tab[] | any>",
+      "afterType": "import(\"@angular/core\").InputSignal<Observable<Tab[] | any> | undefined>",
+      "before": [
+        "@Input() tabs$: Observable<Tab[] | any>;"
+      ],
+      "after": [
+        "readonly tabs$ = input<Observable<Tab[] | any>>();"
       ],
       "action": "Manual review",
       "migration": null,
@@ -23391,6 +25299,24 @@
       "migration": "11-migration-v221121_24-constructor-deprecations",
       "guide": "/customer-code-migration-221121-24/",
       "source": "core-libs/storefront/shared/components/table/table.service.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "TabPanelComponent",
+      "member": "mode",
+      "kind": "signal-input-output-query",
+      "beforeType": "TAB_MODE",
+      "afterType": "import(\"@angular/core\").InputSignal<TAB_MODE>",
+      "before": [
+        "@Input() mode: TAB_MODE;"
+      ],
+      "after": [
+        "readonly mode = input<TAB_MODE>(TAB_MODE.TAB);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/cms-components/content/tab/panel/tab-panel.component.ts"
     },
     {
       "importPath": "@spartacus/storefront",
@@ -23634,6 +25560,42 @@
       ],
       "after": [
         "readonly hiddenChange = output<boolean | undefined>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/shared/components/split-view/view/view.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "ViewComponent",
+      "member": "position",
+      "kind": "signal-input-output-query",
+      "beforeType": "string",
+      "afterType": "import(\"@angular/core\").ModelSignal<string | undefined>",
+      "before": [
+        "@Input() @HostBinding('attr.position') @HostBinding('style.--cx-view-position') position: string;"
+      ],
+      "after": [
+        "readonly position = model<string>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "core-libs/storefront/shared/components/split-view/view/view.component.ts"
+    },
+    {
+      "importPath": "@spartacus/storefront",
+      "symbol": "ViewComponent",
+      "member": "viewTitle",
+      "kind": "signal-input-output-query",
+      "beforeType": "string | undefined",
+      "afterType": "import(\"@angular/core\").InputSignal<string | undefined>",
+      "before": [
+        "@Input() viewTitle?: string;"
+      ],
+      "after": [
+        "readonly viewTitle = input<string>();"
       ],
       "action": "Manual review",
       "migration": null,
@@ -24437,6 +26399,24 @@
     {
       "importPath": "@spartacus/user/profile/components",
       "symbol": "AddressFormComponent",
+      "member": "cancelBtnLabel",
+      "kind": "signal-input-output-query",
+      "beforeType": "string",
+      "afterType": "import(\"@angular/core\").InputSignal<string | undefined>",
+      "before": [
+        "@Input() cancelBtnLabel: string;"
+      ],
+      "after": [
+        "readonly cancelBtnLabel = input<string>();"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/user/profile/components/address-book/address-form/address-form.component.ts"
+    },
+    {
+      "importPath": "@spartacus/user/profile/components",
+      "symbol": "AddressFormComponent",
       "member": "constructor",
       "kind": "constructor",
       "beforeType": null,
@@ -24498,6 +26478,60 @@
       ],
       "after": [
         "protected readonly firstInvalidFieldFocus = viewChild(forwardRef(() => FocusFirstInvalidFieldDirective));"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/user/profile/components/address-book/address-form/address-form.component.ts"
+    },
+    {
+      "importPath": "@spartacus/user/profile/components",
+      "symbol": "AddressFormComponent",
+      "member": "setAsDefaultField",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").InputSignal<boolean>",
+      "before": [
+        "@Input() setAsDefaultField;"
+      ],
+      "after": [
+        "readonly setAsDefaultField = input(true);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/user/profile/components/address-book/address-form/address-form.component.ts"
+    },
+    {
+      "importPath": "@spartacus/user/profile/components",
+      "symbol": "AddressFormComponent",
+      "member": "showCancelBtn",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").InputSignal<boolean>",
+      "before": [
+        "@Input() showCancelBtn;"
+      ],
+      "after": [
+        "readonly showCancelBtn = input(true);"
+      ],
+      "action": "Manual review",
+      "migration": null,
+      "guide": "/signal-apis-221121-24/",
+      "source": "feature-libs/user/profile/components/address-book/address-form/address-form.component.ts"
+    },
+    {
+      "importPath": "@spartacus/user/profile/components",
+      "symbol": "AddressFormComponent",
+      "member": "showTitleCode",
+      "kind": "signal-input-output-query",
+      "beforeType": "boolean",
+      "afterType": "import(\"@angular/core\").InputSignal<boolean | undefined>",
+      "before": [
+        "@Input() showTitleCode: boolean;"
+      ],
+      "after": [
+        "readonly showTitleCode = input<boolean>();"
       ],
       "action": "Manual review",
       "migration": null,
