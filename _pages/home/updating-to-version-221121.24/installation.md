@@ -101,6 +101,8 @@ npm exec -- ng generate @spartacus/schematics:add-ssr \
 
 The generator creates the server files and configures Angular SSR, the Spartacus rendering engine and build/serve scripts. The generated commands are in `package.json`, with their build targets in `angular.json`.
 
+The generator adds `provideClientHydration(withEventReplay(), withNoHttpTransferCache(), withNoIncrementalHydration())` to `app.config.ts`. Incremental hydration therefore stays disabled, as in applications updated from Angular 21. To enable it, see [Enabling Incremental Hydration After Updating]({{ site.baseurl }}{% link _pages/home/updating-to-version-221121.24/ssr-and-hydration.md %}#enabling-incremental-hydration-after-updating).
+
 Before deploying, set the allowed hosts and origins as described in [SSR and Hydration]({{ site.baseurl }}{% link _pages/home/updating-to-version-221121.24/ssr-and-hydration.md %}).
 
 ## Set Up PWA

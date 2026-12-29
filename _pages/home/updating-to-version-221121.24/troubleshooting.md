@@ -54,6 +54,7 @@ For a failed Angular migration, select `@angular/core` or the relevant Angular p
 | Assignment to a read-only signal input | Supply the input through a binding or `ComponentRef.setInput()`. Keep writable application state in a separate field or signal. |
 | A signal read returns another function instead of the product | The input may itself accept a signal. Read both layers; see [Inputs Whose Value Is a Signal]({{ site.baseurl }}{% link _pages/home/updating-to-version-221121.24/signal-api-changes.md %}#inputs-whose-value-is-a-signal). |
 | `NG0956` reports recreation of a collection | Check `@for` tracking keys. Use stable, unique identities and verify that refreshes preserve focus and open state. |
+| Components without an explicit strategy did not receive `ChangeDetectionStrategy.Eager` | The Angular `change-detection-eager` migration processes only projects whose tsconfig files are referenced by build or test targets in `angular.json`. Check the workspace configuration, or add `changeDetection: ChangeDetectionStrategy.Eager` to the remaining components. See [Change Detection]({{ site.baseurl }}{% link _pages/home/updating-to-version-221121.24/technical-changes.md %}#change-detection). |
 | npm reports a peer dependency conflict | Identify the incompatible library and align its version with Angular 22. See [Dependencies and Styles]({{ site.baseurl }}{% link _pages/home/updating-to-version-221121.24/dependencies-and-styles.md %}). |
 
 ## SSR Symptoms

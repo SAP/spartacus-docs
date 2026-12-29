@@ -15,6 +15,8 @@ Many inputs and queries become signals; read them with `component.member()`. Man
 
 Angular 22 uses OnPush as the default for new components. Its `change-detection-eager` update migration adds `ChangeDetectionStrategy.Eager` where an existing component had no explicit strategy, and replaces explicit `ChangeDetectionStrategy.Default` with `Eager`. This preserves the previous eager behavior. Existing OnPush declarations remain OnPush.
 
+Spartacus components keep their previous strategy as well. Framework components that previously relied on the default eager strategy now declare `ChangeDetectionStrategy.Eager` explicitly. When you extend one of them, keep its strategy unless you have verified that your template and its children work with OnPush.
+
 When customizing a Spartacus OnPush component, make sure asynchronous state changes notify Angular. Reading a signal or an Observable through `async` in the template does this automatically. If a subscription assigns a plain property, call `markForCheck()` after the assignment:
 
 ~~~ts

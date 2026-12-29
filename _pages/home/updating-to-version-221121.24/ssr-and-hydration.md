@@ -90,7 +90,7 @@ Without an allowed-origin list, the middleware does not reject requests. See [Va
 
 ## Existing Client Hydration
 
-Angular 22 enables incremental hydration by default with `provideClientHydration()`. When updating from Angular 21, the official migration adds `withNoIncrementalHydration()` if the application had not enabled incremental hydration. This preserves its previous behavior.
+Angular 22 enables incremental hydration by default with `provideClientHydration()`. When updating from Angular 21, the official migration adds `withNoIncrementalHydration()` if the application had not enabled incremental hydration. This preserves its previous behavior. The Spartacus `add-ssr` generator adds the same opt-out to new applications, unless the application already configures incremental hydration.
 
 An upgraded application can therefore contain:
 
